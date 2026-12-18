@@ -426,8 +426,17 @@ namespace TechStore.Areas.Admin.Controllers
 
             sanPham.HoatDong = !sanPham.HoatDong;
 
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                TempData["Loi"] =
+                    "Dữ liệu sản phẩm vừa thay đổi. Vui lòng thử lại.";
 
+                return RedirectToAction(nameof(Index));
+            }
             TempData["ThanhCong"] = sanPham.HoatDong
                 ? "Đã khôi phục sản phẩm."
                 : "Đã ngừng hoạt động sản phẩm.";

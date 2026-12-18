@@ -48,10 +48,13 @@ namespace TechStore.Controllers
         }
 
         private async Task<List<ChiTietGioHang>> LayGioHang(
-            int maTaiKhoan)
+    int maTaiKhoan)
         {
             return await _context.ChiTietGioHang
                 .Include(ct => ct.SanPham)
+                    .ThenInclude(sp => sp.DanhMuc)
+                .Include(ct => ct.SanPham)
+                    .ThenInclude(sp => sp.ThuongHieu)
                 .Where(ct =>
                     ct.GioHang.MaTaiKhoan == maTaiKhoan)
                 .ToListAsync();
