@@ -29,8 +29,7 @@ namespace TechStore.Controllers
         private int LayMaTaiKhoan()
         {
             var ma = User.FindFirstValue(
-                ClaimTypes.NameIdentifier
-            );
+                ClaimTypes.NameIdentifier);
 
             return int.TryParse(ma, out int maTaiKhoan)
                 ? maTaiKhoan
@@ -48,7 +47,7 @@ namespace TechStore.Controllers
         }
 
         private async Task<List<ChiTietGioHang>> LayGioHang(
-    int maTaiKhoan)
+            int maTaiKhoan)
         {
             return await _context.ChiTietGioHang
                 .Include(ct => ct.SanPham)
@@ -84,9 +83,13 @@ namespace TechStore.Controllers
                     "Index", "GioHang");
             }
 
+            // Kiem tra trang thai va ton kho san pham
+
             foreach (var item in danhSach)
             {
                 if (!item.SanPham.HoatDong ||
+                    !item.SanPham.DanhMuc.HoatDong ||
+                    !item.SanPham.ThuongHieu.HoatDong ||
                     item.SoLuong <= 0 ||
                     item.SoLuong > item.SanPham.SoLuong)
                 {
@@ -119,6 +122,7 @@ namespace TechStore.Controllers
             try
             {
                 // Tao transaction
+
                 await using var giaoDich =
                     await _context.Database
                         .BeginTransactionAsync(
@@ -132,12 +136,14 @@ namespace TechStore.Controllers
                 }
 
                 // Lay lai gio hang tu database
+
                 var danhSach = await LayGioHang(
                     taiKhoan.MaTaiKhoan);
 
                 model.DanhSach = danhSach;
 
                 // Kiem tra gio hang
+
                 if (danhSach.Count == 0)
                 {
                     TempData["Loi"] =
@@ -148,22 +154,24 @@ namespace TechStore.Controllers
                 }
 
                 // Kiem tra du lieu nhap vao
+
                 if (!ModelState.IsValid)
                 {
                     return View(model);
                 }
 
-                // Kiem tra lai ton kho
+                // Kiem tra lai trang thai va ton kho
+
                 foreach (var item in danhSach)
                 {
                     if (!item.SanPham.HoatDong ||
-    !item.SanPham.DanhMuc.HoatDong ||
-    !item.SanPham.ThuongHieu.HoatDong ||
-    item.SoLuong <= 0 ||
-    item.SoLuong > item.SanPham.SoLuong)
+                        !item.SanPham.DanhMuc.HoatDong ||
+                        !item.SanPham.ThuongHieu.HoatDong ||
+                        item.SoLuong <= 0 ||
+                        item.SoLuong > item.SanPham.SoLuong)
                     {
                         TempData["Loi"] =
-                            $"Sản phẩm {item.SanPham.TenSanPham} không đủ tồn kho.";
+                            $"Sản phẩm {item.SanPham.TenSanPham} không đủ điều kiện đặt hàng.";
 
                         return RedirectToAction(
                             "Index", "GioHang");
@@ -171,6 +179,7 @@ namespace TechStore.Controllers
                 }
 
                 // Tao don hang moi
+
                 var donHang = new DonHang
                 {
                     MaTaiKhoan = taiKhoan.MaTaiKhoan,
@@ -200,6 +209,7 @@ namespace TechStore.Controllers
                 _context.DonHang.Add(donHang);
 
                 // Tao chi tiet don hang
+
                 foreach (var item in danhSach)
                 {
                     var chiTiet = new ChiTietDonHang
@@ -219,17 +229,21 @@ namespace TechStore.Controllers
                     _context.ChiTietDonHang.Add(chiTiet);
 
                     // Tru ton kho
+
                     item.SanPham.SoLuong -= item.SoLuong;
                 }
 
                 // Lam trong gio hang
+
                 _context.ChiTietGioHang
                     .RemoveRange(danhSach);
 
                 // Luu tat ca thay doi
+
                 await _context.SaveChangesAsync();
 
                 // Xac nhan giao dich thanh cong
+
                 await giaoDich.CommitAsync();
 
                 TempData["ThanhCong"] =
@@ -317,6 +331,8 @@ namespace TechStore.Controllers
         {
             try
             {
+                // Tao transaction
+
                 await using var giaoDich =
                     await _context.Database
                         .BeginTransactionAsync(
@@ -328,6 +344,8 @@ namespace TechStore.Controllers
                 {
                     return Forbid();
                 }
+
+                // Tim don hang cua khach hang
 
                 var donHang = await _context.DonHang
                     .Include(dh => dh.ChiTietDonHang)
@@ -343,6 +361,7 @@ namespace TechStore.Controllers
                 }
 
                 // Chi cho huy don dang cho xac nhan
+
                 if (donHang.TrangThai !=
                     TrangThaiDonHang.ChoXacNhan)
                 {
@@ -354,6 +373,7 @@ namespace TechStore.Controllers
                 }
 
                 // Hoan lai ton kho
+
                 foreach (var item in donHang.ChiTietDonHang)
                 {
                     if (item.SanPham == null ||
@@ -372,8 +392,11 @@ namespace TechStore.Controllers
                 }
 
                 // Cap nhat trang thai
+
                 donHang.TrangThai =
                     TrangThaiDonHang.DaHuy;
+
+                // Luu thay doi
 
                 await _context.SaveChangesAsync();
 
