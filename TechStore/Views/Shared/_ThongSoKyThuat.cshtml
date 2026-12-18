@@ -1,0 +1,211 @@
+﻿@using System.Globalization
+@model TechStore.Models.SanPham
+
+@{
+    var thongSo = Model.ThongSoKyThuat;
+
+    var danhSach = new List<(string Ten, string GiaTri)>();
+
+    // Ham them thong so neu co du lieu
+    void Them(string ten, object? giaTri, string donVi = "")
+    {
+        if (giaTri == null)
+            return;
+
+        var noiDung = Convert.ToString(
+            giaTri,
+            CultureInfo.GetCultureInfo("vi-VN")
+        );
+
+        if (string.IsNullOrWhiteSpace(noiDung))
+            return;
+
+        danhSach.Add((ten, noiDung + donVi));
+    }
+
+    if (thongSo != null)
+    {
+        switch (Model.DanhMuc.Loai.ToString())
+        {
+            // ================= CPU =================
+
+            case "CPU":
+
+                Them("Socket CPU",
+                    thongSo.Socket);
+
+                Them("Loại RAM hỗ trợ",
+                    thongSo.LoaiRAM);
+
+                Them("Điện năng tiêu thụ",
+                    thongSo.DienNangTieuThu, " W");
+
+                if (thongSo.CoDoHoaTichHop is bool coDoHoa)
+                {
+                    Them("Đồ họa tích hợp",
+                        coDoHoa ? "Có" : "Không");
+                }
+
+                break;
+
+            // ================= MAINBOARD =================
+
+            case "Mainboard":
+
+                Them("Socket CPU hỗ trợ",
+                    thongSo.Socket);
+
+                Them("Loại RAM hỗ trợ",
+                    thongSo.LoaiRAM);
+
+                Them("Kích thước mainboard",
+                    thongSo.KichThuocMainboard);
+
+                Them("Chuẩn kết nối SSD",
+                    thongSo.ChuanKetNoiSSD);
+
+                break;
+
+            // ================= GPU =================
+
+            case "GPU":
+
+                Them("Dung lượng VRAM",
+                    thongSo.DungLuongGB, " GB");
+
+                Them("Điện năng tiêu thụ",
+                    thongSo.DienNangTieuThu, " W");
+
+                Them("Chiều dài card đồ họa",
+                    thongSo.ChieuDaiGPU, " mm");
+
+                break;
+
+            // ================= RAM =================
+
+            case "RAM":
+
+                Them("Loại RAM",
+                    thongSo.LoaiRAM);
+
+                Them("Dung lượng",
+                    thongSo.DungLuongGB, " GB");
+
+                break;
+
+            // ================= SSD =================
+
+            case "SSD":
+
+                Them("Chuẩn kết nối",
+                    thongSo.ChuanKetNoiSSD);
+
+                Them("Dung lượng ổ cứng",
+                    thongSo.DungLuongGB, " GB");
+
+                break;
+
+            // ================= PSU =================
+
+            case "PSU":
+
+                Them("Công suất nguồn",
+                    thongSo.CongSuatNguon, " W");
+
+                break;
+
+            // ================= CASE =================
+
+            case "Case":
+
+                Them("Mainboard hỗ trợ",
+                    thongSo.KichThuocMainboardHoTro);
+
+                Them("Chiều dài GPU tối đa",
+                    thongSo.ChieuDaiGPUToiDa, " mm");
+
+                break;
+
+            // ================= TAN NHIET =================
+
+            case "TanNhiet":
+
+                Them("Socket hỗ trợ",
+                    thongSo.SocketHoTro);
+
+                break;
+
+            // ================= PHU KIEN =================
+
+            case "PhuKien":
+
+                break;
+        }
+
+        // Thong so bo sung
+        Them("Thông số khác", thongSo.ThongSoKhac);
+    }
+
+    // Thong tin chung cua san pham
+
+    Them("Thương hiệu",
+        Model.ThuongHieu.TenThuongHieu);
+
+    Them("Danh mục",
+        Model.DanhMuc.TenDanhMuc);
+
+    Them("Bảo hành",
+        Model.BaoHanh, " tháng");
+}
+
+<section class="ts-detail-section">
+
+    <h2>
+
+        <i class="bi bi-list-check"></i>
+
+        Thông số kỹ thuật
+
+    </h2>
+
+    @if (thongSo == null)
+    {
+        <p class="ts-spec-empty">
+
+            Thông số kỹ thuật chi tiết đang được cập nhật.
+
+        </p>
+    }
+
+    <div class="ts-spec-table-wrapper">
+
+        <table class="ts-spec-table">
+
+            <tbody>
+
+                @foreach (var item in danhSach)
+                {
+                    <tr>
+
+                        <th scope="row">
+
+                            @item.Ten
+
+                        </th>
+
+                        <td>
+
+                            @item.GiaTri
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

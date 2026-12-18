@@ -1,0 +1,484 @@
+﻿@model TechStore.ViewModels.QuanLyDanhMucViewModel
+
+@{
+    ViewData["Title"] = Model.TieuDe;
+
+    var tenDoiTuong = Model.LaDanhMuc
+        ? "danh mục"
+        : "thương hiệu";
+
+    var icon = Model.LaDanhMuc
+        ? "bi-grid"
+        : "bi-tags";
+}
+
+<!-- ================= TIEU DE ================= -->
+
+<div class="ad-crud-heading">
+
+    <div>
+        <h1>@Model.TieuDe</h1>
+
+        <p>
+            Thêm, chỉnh sửa và quản lý
+            trạng thái @tenDoiTuong.
+        </p>
+    </div>
+
+</div>
+
+<!-- ================= THONG BAO ================= -->
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+
+        <i class="bi bi-check-circle me-2"></i>
+
+        @TempData["ThanhCong"]
+
+    </div>
+}
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        @TempData["Loi"]
+
+    </div>
+}
+
+<!-- ================= THONG KE ================= -->
+
+<div class="ad-crud-stats">
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon tim">
+            <i class="bi @icon"></i>
+        </div>
+
+        <div>
+            <span>Kết quả danh sách</span>
+            <strong>@Model.DanhSach.Count</strong>
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon xanh">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+            <span>Đang hoạt động</span>
+
+            <strong>
+                @Model.DanhSach.Count(x => x.HoatDong)
+            </strong>
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon hong">
+            <i class="bi bi-pause-circle"></i>
+        </div>
+
+        <div>
+            <span>Ngừng hoạt động</span>
+
+            <strong>
+                @Model.DanhSach.Count(x => !x.HoatDong)
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= NOI DUNG ================= -->
+
+<div class="ad-crud-grid">
+
+    <!-- FORM THEM / SUA -->
+
+    <section class="ad-crud-panel">
+
+        <div class="ad-crud-panel-heading">
+
+            <h2>
+
+                <i class="bi @(Model.DangChinhSua
+                                       ? "bi-pencil-square"
+                                       : "bi-plus-circle")"></i>
+
+                @(Model.DangChinhSua
+                                ? "Chỉnh sửa"
+                                : "Thêm mới")
+
+            </h2>
+
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="@Model.Controller"
+              asp-action="Luu"
+              method="post">
+
+            <input type="hidden"
+                   name="ma"
+                   value="@Model.Ma" />
+
+            <div class="ad-form-group">
+
+                <label for="ten">
+                    Tên @tenDoiTuong
+                    <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       id="ten"
+                       name="ten"
+                       value="@Model.Ten"
+                       class="form-control ad-form-input"
+                       placeholder="Nhập tên..."
+                       maxlength="100"
+                       required />
+
+            </div>
+
+            @if (Model.LaDanhMuc)
+            {
+                <div class="ad-form-group">
+
+                    <label for="loai">
+                        Loại linh kiện
+                    </label>
+
+                    <select id="loai"
+                            name="loai"
+                            class="form-select ad-form-input">
+
+                        @foreach (var loai in Model.DanhSachLoai)
+                        {
+                            <option value="@loai"
+                                    selected="@(Model.Loai == loai)">
+
+                                @loai
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+            }
+            else
+            {
+                <div class="ad-form-group">
+
+                    <label for="logo">
+                        Đường dẫn logo
+                    </label>
+
+                    <input type="text"
+                           id="logo"
+                           name="logo"
+                           value="@Model.Logo"
+                           class="form-control ad-form-input"
+                           placeholder="https://..."
+                           maxlength="250" />
+
+                    <small class="text-muted">
+                        Có thể để trống.
+                    </small>
+
+                </div>
+            }
+
+            <div class="ad-form-group">
+
+                <label for="moTa">
+                    Mô tả
+                </label>
+
+                <textarea id="moTa"
+                          name="moTa"
+                          rows="5"
+                          class="form-control ad-form-input"
+                          placeholder="Nhập mô tả...">@Model.MoTa</textarea>
+
+            </div>
+
+            <button type="submit"
+                    class="btn ad-btn-primary w-100">
+
+                <i class="bi @(Model.DangChinhSua
+                                       ? "bi-check-lg"
+                                       : "bi-plus-lg") me-1"></i>
+
+                @(Model.DangChinhSua
+                                ? "Lưu thay đổi"
+                                : "Thêm mới")
+
+            </button>
+
+            @if (Model.DangChinhSua)
+            {
+                <a asp-area="Admin"
+                   asp-controller="@Model.Controller"
+                   asp-action="Index"
+                   class="btn ad-btn-outline w-100 mt-2">
+
+                    Hủy chỉnh sửa
+
+                </a>
+            }
+
+        </form>
+
+    </section>
+
+    <!-- DANH SACH -->
+
+    <section class="ad-crud-panel">
+
+        <div class="ad-crud-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-list-ul"></i>
+
+                Danh sách @tenDoiTuong
+
+            </h2>
+
+        </div>
+
+        <!-- TIM KIEM -->
+
+        <form asp-area="Admin"
+              asp-controller="@Model.Controller"
+              asp-action="Index"
+              method="get"
+              class="ad-search-form">
+
+            <div class="ad-search-input">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       name="tuKhoa"
+                       value="@Model.TuKhoa"
+                       placeholder="Tìm kiếm theo tên..." />
+
+            </div>
+
+            <button class="btn ad-btn-primary"
+                    type="submit">
+
+                Tìm kiếm
+
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="@Model.Controller"
+               asp-action="Index"
+               class="btn ad-btn-outline"
+               title="Làm mới">
+
+                <i class="bi bi-arrow-clockwise"></i>
+
+            </a>
+
+        </form>
+
+        <!-- BANG DU LIEU -->
+
+        <div class="table-responsive">
+
+            <table class="table ad-crud-table">
+
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+
+                        <th>Tên @tenDoiTuong</th>
+
+                        @if (Model.LaDanhMuc)
+                        {
+                            <th>Loại</th>
+                        }
+
+                        <th>Trạng thái</th>
+
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.DanhSach)
+                    {
+                        <tr>
+
+                            <td>
+                                #@item.Ma
+                            </td>
+
+                            <td>
+
+                                <div class="ad-crud-name">
+
+                                    <div class="ad-crud-item-icon">
+
+                                        <i class="bi @icon"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>@item.Ten</strong>
+
+                                        @if (!string.IsNullOrWhiteSpace(item.MoTa))
+                                        {
+                                            <small>@item.MoTa</small>
+                                        }
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            @if (Model.LaDanhMuc)
+                            {
+                                <td>
+
+                                    <span class="ad-type-badge">
+                                        @item.Loai
+                                    </span>
+
+                                </td>
+                            }
+
+                            <td>
+
+                                @if (item.HoatDong)
+                                {
+                                    <span class="ad-status active">
+
+                                        Hoạt động
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="ad-status inactive">
+
+                                        Ngừng hoạt động
+
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div class="ad-table-actions">
+
+                                    <!-- CHINH SUA -->
+
+                                    <a asp-area="Admin"
+                                       asp-controller="@Model.Controller"
+                                       asp-action="Index"
+                                       asp-route-sua="@item.Ma"
+                                       class="ad-action edit"
+                                       title="Chỉnh sửa">
+
+                                        <i class="bi bi-pencil-square"></i>
+
+                                    </a>
+
+                                    <!-- DOI TRANG THAI -->
+
+                                    <form asp-area="Admin"
+                                          asp-controller="@Model.Controller"
+                                          asp-action="DoiTrangThai"
+                                          method="post"
+                                          onsubmit="return confirm('Bạn có chắc muốn thay đổi trạng thái?');">
+
+                                        <input type="hidden"
+                                               name="ma"
+                                               value="@item.Ma" />
+
+                                        @if (item.HoatDong)
+                                        {
+                                            <button type="submit"
+                                                    class="ad-action disable"
+                                                    title="Ngừng hoạt động">
+
+                                                <i class="bi bi-pause-circle"></i>
+
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit"
+                                                    class="ad-action enable"
+                                                    title="Khôi phục">
+
+                                                <i class="bi bi-play-circle"></i>
+
+                                            </button>
+                                        }
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                    @if (!Model.DanhSach.Any())
+                    {
+                        <tr>
+
+                            <td colspan="@(Model.LaDanhMuc ? 5 : 4)"
+                                class="text-center py-5">
+
+                                <i class="bi bi-inbox fs-2"></i>
+
+                                <p class="mt-2 mb-0">
+
+                                    Không tìm thấy dữ liệu.
+
+                                </p>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="ad-table-footer">
+
+            Hiển thị @Model.DanhSach.Count @tenDoiTuong.
+
+        </div>
+
+    </section>
+
+</div>

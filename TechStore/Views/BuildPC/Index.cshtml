@@ -1,0 +1,627 @@
+﻿@using System.Globalization
+@using TechStore.Models
+@model TechStore.ViewModels.BuildPCViewModel
+
+@{
+    ViewData["Title"] = "Build PC thông minh";
+
+    var viVN = CultureInfo.GetCultureInfo("vi-VN");
+
+    var cacLoai = new[]
+    {
+        new { Loai = "CPU", Ten = "Bộ vi xử lý", Icon = "bi-cpu" },
+        new { Loai = "Mainboard", Ten = "Bo mạch chủ", Icon = "bi-motherboard" },
+        new { Loai = "GPU", Ten = "Card đồ họa", Icon = "bi-gpu-card" },
+        new { Loai = "RAM", Ten = "Bộ nhớ RAM", Icon = "bi-memory" },
+        new { Loai = "SSD", Ten = "Ổ cứng SSD", Icon = "bi-device-ssd" },
+        new { Loai = "PSU", Ten = "Nguồn máy tính", Icon = "bi-lightning-charge" },
+        new { Loai = "Case", Ten = "Vỏ máy tính", Icon = "bi-pc" },
+        new { Loai = "TanNhiet", Ten = "Tản nhiệt", Icon = "bi-fan" }
+    };
+
+    var duongDanTroVe =
+        $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+
+    string TenNhuCau(NhuCauSuDung nhuCau)
+    {
+        return nhuCau.ToString() switch
+        {
+            "VanPhong" => "Văn phòng",
+            "Gaming" => "Gaming",
+            "LapTrinh" => "Lập trình",
+            "DoHoa" => "Đồ họa",
+            _ => nhuCau.ToString()
+        };
+    }
+}
+
+<div class="container py-4">
+
+    <!-- ================= DIEU HUONG ================= -->
+
+    <div class="ts-breadcrumb">
+
+        <a asp-controller="TrangChu"
+           asp-action="Index">
+
+            Trang chủ
+
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        Build PC thông minh
+
+    </div>
+
+    <!-- ================= BANNER ================= -->
+
+    <section class="ts-build-banner">
+
+        <div>
+
+            <h1>Build PC thông minh</h1>
+
+            <p>
+
+                Tự xây dựng bộ PC của riêng bạn
+                hoặc khám phá cấu hình được đề xuất
+                bằng thuật toán KNN.
+
+            </p>
+
+        </div>
+
+        <img src="~/images/aurora-pc.png"
+             alt="TechStore Aurora Gaming PC" />
+
+    </section>
+
+    @if (TempData["Loi"] != null)
+    {
+        <div class="alert alert-danger mt-4">
+            @TempData["Loi"]
+        </div>
+    }
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success mt-4">
+            @TempData["ThanhCong"]
+        </div>
+    }
+
+    <!-- ================= GOI Y KNN ================= -->
+
+    <section class="ts-build-panel">
+
+        <h2 class="ts-build-heading">
+
+            <i class="bi bi-stars"></i>
+
+            Gợi ý cấu hình thông minh
+
+        </h2>
+
+        <form asp-controller="BuildPC"
+              asp-action="Index"
+              method="get">
+
+            <input type="hidden"
+                   name="goiY"
+                   value="true" />
+
+            <div class="row g-3">
+
+                <!-- NGAN SACH -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label"
+                           for="nganSach">
+
+                        Ngân sách dự kiến (VNĐ)
+
+                    </label>
+
+                    <input type="number"
+                           id="nganSach"
+                           name="nganSach"
+                           value="@Model.NganSach.ToString("0", CultureInfo.InvariantCulture)"
+                           min="1000000"
+                           max="500000000"
+                           step="100000"
+                           required
+                           class="form-control ts-input" />
+
+                </div>
+
+                <!-- NHU CAU -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label"
+                           for="nhuCau">
+
+                        Nhu cầu sử dụng
+
+                    </label>
+
+                    <select id="nhuCau"
+                            name="nhuCau"
+                            class="form-select ts-input">
+
+                        @foreach (var item in Enum.GetValues<NhuCauSuDung>())
+                        {
+                            <option value="@item"
+                                    selected="@(Model.NhuCau == item)">
+
+                                @TenNhuCau(item)
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="btn ts-btn-primary mt-4">
+
+                <i class="bi bi-stars me-2"></i>
+
+                Tìm cấu hình phù hợp
+
+            </button>
+
+        </form>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ThongBao))
+        {
+            <div class="alert alert-warning mt-4 mb-0">
+
+                @Model.ThongBao
+
+            </div>
+        }
+
+    </section>
+
+    <!-- ================= KET QUA GOI Y ================= -->
+    @if (Model.DanhSachGoiY.Count > 0)
+    {
+        <section class="ts-section">
+
+            <div class="ts-section-heading">
+
+                <div>
+
+                    <h2>
+
+                        Cấu hình được đề xuất
+
+                    </h2>
+
+                    <p>
+
+                        KNN tìm thấy
+                        @Model.DanhSachGoiY.Count cấu hình phù hợp.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                @foreach (var item in Model.DanhSachGoiY)
+                {
+                    <div class="col-lg-4">
+
+                        <div class="ts-build-result-card">
+
+                            <div class="ts-build-result-header">
+
+                                <span class="ts-build-tag">
+
+                                    @TenNhuCau(item.NhuCau)
+
+                                </span>
+
+                                <h3>@item.TenCauHinh</h3>
+
+                                <div class="ts-build-price">
+
+                                    @item.TongTien.ToString("N0", viVN) ₫
+
+                                </div>
+
+                                <small>
+
+                                    Khoảng cách KNN:
+                                    @item.KhoangCach.ToString("0.000")
+
+                                </small>
+
+                            </div>
+
+                            <!-- DANH SACH LINH KIEN -->
+                            @foreach (var ct in item.KetQua.DanhSach)
+                            {
+                                <div class="ts-build-result-item">
+
+                                    <div class="ts-build-image">
+
+                                        <i class="bi bi-box-seam"></i>
+
+                                        @if (!string.IsNullOrWhiteSpace(
+                                                                    ct.SanPham.HinhAnh))
+                                        {
+                                            <img src="@Url.Content(ct.SanPham.HinhAnh)"
+                                                 alt="@ct.SanPham.TenSanPham"
+                                                 onerror="this.remove()" />
+                                        }
+
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+
+                                            @ct.SanPham.DanhMuc.Loai
+
+                                        </span>
+
+                                        <strong>
+
+                                            @ct.SanPham.TenSanPham
+
+                                        </strong>
+
+                                        <small>
+
+                                            SL: @ct.SoLuong ·
+                                            @ct.ThanhTien.ToString("N0", viVN) ₫
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                            <div class="ts-build-valid">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                Không phát hiện xung đột đã kiểm tra
+
+                            </div>
+
+                            @if (item.KetQua.CanhBao.Count > 0)
+                            {
+                                <details class="ts-build-warning">
+
+                                    <summary>
+                                        Lưu ý kiểm tra tương thích
+                                    </summary>
+
+                                    <ul>
+
+                                        @foreach (var canhBao in item.KetQua.CanhBao)
+                                        {
+                                            <li>@canhBao</li>
+                                        }
+
+                                    </ul>
+
+                                </details>
+                            }
+
+                            <!-- THEM CAU HINH VAO GIO -->
+                            @if (User.IsInRole("KhachHang"))
+                            {
+                                <form asp-controller="BuildPC"
+                                      asp-action="ThemGio"
+                                      asp-antiforgery="true"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="maCauHinh"
+                                           value="@item.MaCauHinh" />
+
+                                    <button type="submit"
+                                            class="btn ts-btn-primary w-100 mt-3">
+
+                                        <i class="bi bi-cart-plus me-1"></i>
+
+                                        Thêm cấu hình vào giỏ
+
+                                    </button>
+
+                                </form>
+                            }
+                            else if (User.Identity?.IsAuthenticated != true)
+                            {
+                                <a asp-controller="TaiKhoan"
+                                   asp-action="DangNhap"
+                                   asp-route-duongDanTroVe="@duongDanTroVe"
+                                   class="btn ts-btn-primary w-100 mt-3">
+
+                                    Đăng nhập để mua
+
+                                </a>
+                            }
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+        </section>
+    }
+
+    <!-- ================= BUILD THU CONG ================= -->
+
+    <section class="ts-build-panel">
+
+        <h2 class="ts-build-heading">
+
+            <i class="bi bi-tools"></i>
+
+            Tự xây dựng cấu hình
+
+        </h2>
+
+        <form asp-controller="BuildPC"
+              asp-action="Index"
+              method="get">
+
+            <input type="hidden"
+                   name="kiemTra"
+                   value="true" />
+
+            <input type="hidden"
+                   name="nganSach"
+                   value="@Model.NganSach.ToString("0", CultureInfo.InvariantCulture)" />
+
+            <input type="hidden"
+                   name="nhuCau"
+                   value="@Model.NhuCau" />
+
+            <div class="ts-build-grid">
+
+                @foreach (var loai in cacLoai)
+                {
+                    <div class="ts-build-select-card">
+
+                        <label class="ts-build-select-heading"
+                               for="ma-@loai.Loai">
+
+                            <span class="ts-build-component-icon">
+
+                                <i class="bi @loai.Icon"></i>
+
+                            </span>
+
+                            <span>
+
+                                <strong>@loai.Ten</strong>
+
+                                <small>@loai.Loai</small>
+
+                            </span>
+
+                        </label>
+
+                        <select id="ma-@loai.Loai"
+                                name="maSanPham"
+                                class="form-select ts-input">
+
+                            <option value="0">
+                                Chọn linh kiện
+                            </option>
+
+                            @foreach (var sp in Model.SanPham.Where(
+                                                    x => x.DanhMuc.Loai.ToString() == loai.Loai))
+                            {
+                                <option value="@sp.MaSanPham"
+                                        selected="@Model.MaDaChon.Contains(sp.MaSanPham)">
+
+                                    @sp.TenSanPham -
+
+                                    @sp.GiaBan.ToString("N0", viVN) ₫
+
+                                </option>
+                            }
+
+                        </select>
+
+                        @if (loai.Loai == "GPU")
+                        {
+                            <small class="ts-build-note">
+
+                                Có thể bỏ qua nếu CPU có đồ họa tích hợp.
+
+                            </small>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+            <button type="submit"
+                    class="btn ts-btn-primary mt-4">
+
+                <i class="bi bi-shield-check me-2"></i>
+
+                Kiểm tra tương thích
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ================= KET QUA KIEM TRA ================= -->
+    @if (Model.KetQua != null)
+    {
+        <section class="ts-build-panel">
+
+            <h2 class="ts-build-heading">
+
+                <i class="bi bi-clipboard-check"></i>
+
+                Kết quả kiểm tra cấu hình
+
+            </h2>
+
+            @if (Model.KetQua.HopLe)
+            {
+                <div class="alert alert-success">
+
+                    <i class="bi bi-check-circle-fill me-2"></i>
+
+                    Không phát hiện xung đột trong các quy tắc đã kiểm tra.
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+
+                    <strong>
+                        Cấu hình chưa hợp lệ
+                    </strong>
+
+                    <ul class="mt-2 mb-0">
+
+                        @foreach (var loi in Model.KetQua.Loi)
+                        {
+                            <li>@loi</li>
+                        }
+
+                    </ul>
+
+                </div>
+            }
+
+            @if (Model.KetQua.CanhBao.Count > 0)
+            {
+                <div class="alert alert-warning">
+
+                    <ul class="mb-0">
+
+                        @foreach (var canhBao in Model.KetQua.CanhBao)
+                        {
+                            <li>@canhBao</li>
+                        }
+
+                    </ul>
+
+                </div>
+            }
+
+            <!-- LINH KIEN DA CHON -->
+            @foreach (var item in Model.KetQua.DanhSach)
+            {
+                <div class="ts-build-selected">
+
+                    <div class="ts-build-image">
+
+                        <i class="bi bi-box-seam"></i>
+
+                        @if (!string.IsNullOrWhiteSpace(
+                                        item.SanPham.HinhAnh))
+                        {
+                            <img src="@Url.Content(item.SanPham.HinhAnh)"
+                                 alt="@item.SanPham.TenSanPham"
+                                 onerror="this.remove()" />
+                        }
+
+                    </div>
+
+                    <div class="flex-grow-1">
+
+                        <small>
+                            @item.SanPham.DanhMuc.Loai
+                        </small>
+
+                        <strong>
+                            @item.SanPham.TenSanPham
+                        </strong>
+
+                    </div>
+
+                    <strong class="ts-build-selected-price">
+
+                        @item.ThanhTien.ToString("N0", viVN) ₫
+
+                    </strong>
+
+                </div>
+            }
+
+            <div class="ts-build-total">
+
+                <strong>Tổng chi phí cấu hình</strong>
+
+                <span>
+
+                    @Model.KetQua.TongTien.ToString("N0", viVN) ₫
+
+                </span>
+
+            </div>
+
+            <!-- THEM VAO GIO HANG -->
+            @if (Model.KetQua.HopLe)
+            {
+                @if (User.IsInRole("KhachHang"))
+                {
+                    <form asp-controller="BuildPC"
+                          asp-action="ThemGio"
+                          asp-antiforgery="true"
+                          method="post">
+
+                        @foreach (var item in Model.KetQua.DanhSach)
+                        {
+                            <input type="hidden"
+                                   name="maSanPham"
+                                   value="@item.SanPham.MaSanPham" />
+                        }
+
+                        <button type="submit"
+                                class="btn ts-btn-primary mt-4">
+
+                            <i class="bi bi-cart-plus me-2"></i>
+
+                            Thêm toàn bộ cấu hình vào giỏ hàng
+
+                        </button>
+
+                    </form>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="TaiKhoan"
+                       asp-action="DangNhap"
+                       asp-route-duongDanTroVe="@duongDanTroVe"
+                       class="btn ts-btn-primary mt-4">
+
+                        Đăng nhập để mua cấu hình
+
+                    </a>
+                }
+            }
+
+        </section>
+    }
+
+</div>

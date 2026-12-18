@@ -1,0 +1,180 @@
+﻿@model TechStore.ViewModels.DangKyViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <!-- Khu vực hình ảnh -->
+        <div class="auth-visual">
+
+            <div class="auth-visual-content">
+
+                <h2>
+                    Build Your<br />
+                    Own World.
+                </h2>
+
+                <p>
+                    Tạo tài khoản và bắt đầu hành trình
+                    xây dựng bộ PC trong mơ cùng TechStore.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Form đăng ký -->
+        <div class="auth-form-panel">
+
+            <h1 class="auth-heading">
+                Tạo tài khoản
+            </h1>
+
+            <p class="auth-description">
+                Tham gia TechStore và khám phá những linh kiện phù hợp với bạn.
+            </p>
+
+            <form asp-action="DangKy" method="post">
+
+                <div asp-validation-summary="ModelOnly"></div>
+
+                <!-- Họ tên -->
+                <div class="mb-3">
+
+                    <label asp-for="HoTen" class="form-label">
+                        Họ và tên
+                    </label>
+
+                    <input asp-for="HoTen"
+                           class="form-control ts-input"
+                           placeholder="Nhập họ và tên"
+                           autocomplete="name" />
+
+                    <span asp-validation-for="HoTen"></span>
+
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+
+                    <label asp-for="Email" class="form-label">
+                        Địa chỉ email
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control ts-input"
+                           placeholder="example@email.com"
+                           autocomplete="email" />
+
+                    <span asp-validation-for="Email"></span>
+
+                </div>
+
+                <!-- Số điện thoại -->
+                <div class="mb-3">
+
+                    <label asp-for="SoDienThoai" class="form-label">
+                        Số điện thoại
+                    </label>
+
+                    <input asp-for="SoDienThoai"
+                           type="tel"
+                           class="form-control ts-input"
+                           placeholder="Nhập số điện thoại"
+                           autocomplete="tel" />
+
+                    <span asp-validation-for="SoDienThoai"></span>
+
+                </div>
+
+                <!-- Mật khẩu -->
+                <div class="mb-3">
+
+                    <label asp-for="MatKhau" class="form-label">
+                        Mật khẩu
+                    </label>
+
+                    <div class="ts-password-group">
+
+                        <input asp-for="MatKhau"
+                               id="registerPassword"
+                               type="password"
+                               class="form-control ts-input"
+                               placeholder="Ít nhất 8 ký tự"
+                               autocomplete="new-password" />
+
+                        <button type="button"
+                                class="ts-toggle-password"
+                                data-toggle-password="registerPassword"
+                                aria-label="Hiện hoặc ẩn mật khẩu"
+                                aria-pressed="false">
+                            Hiện
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="MatKhau"></span>
+
+                </div>
+
+                <!-- Xác nhận mật khẩu -->
+                <div class="mb-4">
+
+                    <label asp-for="XacNhanMatKhau"
+                           class="form-label">
+                        Xác nhận mật khẩu
+                    </label>
+
+                    <div class="ts-password-group">
+
+                        <input asp-for="XacNhanMatKhau"
+                               id="confirmPassword"
+                               type="password"
+                               class="form-control ts-input"
+                               placeholder="Nhập lại mật khẩu"
+                               autocomplete="new-password" />
+
+                        <button type="button"
+                                class="ts-toggle-password"
+                                data-toggle-password="confirmPassword"
+                                aria-label="Hiện hoặc ẩn mật khẩu xác nhận"
+                                aria-pressed="false">
+                            Hiện
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="XacNhanMatKhau"></span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn ts-btn-primary ts-submit">
+                    Tạo tài khoản
+                </button>
+
+            </form>
+
+            <p class="text-center mt-4 mb-0 small">
+
+                Đã có tài khoản?
+
+                <a asp-action="DangNhap" class="auth-link">
+                    Đăng nhập
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

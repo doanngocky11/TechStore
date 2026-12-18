@@ -1,0 +1,548 @@
+﻿@using System.Globalization
+@using TechStore.Models
+@using TechStore.ViewModels
+
+@model ThongKeViewModel
+
+@{
+    ViewData["Title"] = "Thống kê và báo cáo";
+
+    var vanHoa = CultureInfo.GetCultureInfo("vi-VN");
+
+    var doanhThuMax = Model.DanhSachDoanhThu
+        .Select(x => x.DoanhThu)
+        .DefaultIfEmpty(0m)
+        .Max();
+
+    var tongSoLuong = Model.TongSanPhamBan;
+}
+
+<!-- ================= TIEU DE ================= -->
+
+<div class="ad-crud-heading">
+
+    <div>
+
+        <h1>Thống kê và báo cáo</h1>
+
+        <p>
+            Phân tích doanh thu, đơn hàng và
+            hiệu quả kinh doanh của TechStore.
+        </p>
+
+    </div>
+
+</div>
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-warning">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        @TempData["Loi"]
+
+    </div>
+}
+
+<!-- ================= BO LOC ================= -->
+
+<section class="ad-crud-panel mb-4">
+
+    <form asp-area="Admin"
+          asp-controller="ThongKe"
+          asp-action="Index"
+          method="get"
+          class="ad-report-filter">
+
+        <div>
+
+            <label for="tuNgay">Từ ngày</label>
+
+            <input type="date"
+                   id="tuNgay"
+                   name="tuNgay"
+                   value="@Model.TuNgay.ToString("yyyy-MM-dd")"
+                   class="form-control ad-form-input" />
+
+        </div>
+
+        <div>
+
+            <label for="denNgay">Đến ngày</label>
+
+            <input type="date"
+                   id="denNgay"
+                   name="denNgay"
+                   value="@Model.DenNgay.ToString("yyyy-MM-dd")"
+                   class="form-control ad-form-input" />
+
+        </div>
+
+        <div>
+
+            <label for="kieuThongKe">
+
+                Kiểu thống kê
+
+            </label>
+
+            <select id="kieuThongKe"
+                    name="kieuThongKe"
+                    class="form-select ad-form-input">
+
+                <option value="ngay"
+                        selected="@(Model.KieuThongKe == "ngay")">
+
+                    Theo ngày
+
+                </option>
+
+                <option value="thang"
+                        selected="@(Model.KieuThongKe == "thang")">
+
+                    Theo tháng
+
+                </option>
+
+                <option value="nam"
+                        selected="@(Model.KieuThongKe == "nam")">
+
+                    Theo năm
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <button type="submit"
+                class="btn ad-btn-primary">
+
+            <i class="bi bi-bar-chart me-1"></i>
+
+            Thống kê
+
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="ThongKe"
+           asp-action="Index"
+           class="btn ad-btn-outline">
+
+            <i class="bi bi-arrow-clockwise"></i>
+
+        </a>
+
+    </form>
+
+</section>
+
+<!-- ================= CHI SO TONG QUAN ================= -->
+
+<div class="ad-report-stats">
+
+    <div class="ad-report-stat">
+
+        <div class="ad-crud-stat-icon hong">
+            <i class="bi bi-wallet2"></i>
+        </div>
+
+        <span>Tổng doanh thu</span>
+
+        <strong class="ad-report-money">
+
+            @Model.TongDoanhThu.ToString("N0", vanHoa) ₫
+
+        </strong>
+
+    </div>
+
+    <div class="ad-report-stat">
+
+        <div class="ad-crud-stat-icon tim">
+            <i class="bi bi-receipt"></i>
+        </div>
+
+        <span>Tổng đơn hàng</span>
+
+        <strong>@Model.TongDonHang</strong>
+
+    </div>
+
+    <div class="ad-report-stat">
+
+        <div class="ad-crud-stat-icon xanh">
+            <i class="bi bi-box-seam"></i>
+        </div>
+
+        <span>Sản phẩm đã bán</span>
+
+        <strong>@Model.TongSanPhamBan</strong>
+
+    </div>
+
+    <div class="ad-report-stat">
+
+        <div class="ad-crud-stat-icon xanh-duong">
+            <i class="bi bi-graph-up-arrow"></i>
+        </div>
+
+        <span>Giá trị đơn trung bình</span>
+
+        <strong class="ad-report-money">
+
+            @Model.GiaTriDonTrungBinh.ToString("N0", vanHoa) ₫
+
+        </strong>
+
+    </div>
+
+</div>
+
+<!-- ================= BIEU DO DOANH THU ================= -->
+
+<section class="ad-crud-panel mb-4">
+
+    <div class="ad-crud-panel-heading">
+
+        <h2>
+
+            <i class="bi bi-bar-chart-line"></i>
+
+            Biểu đồ doanh thu
+
+        </h2>
+
+    </div>
+
+    <div class="ad-report-chart">
+
+        @foreach (var item in Model.DanhSachDoanhThu)
+        {
+            var phanTram = doanhThuMax > 0
+            ? item.DoanhThu / doanhThuMax * 100m
+            : 0;
+
+            var width = phanTram.ToString(
+            "0.##",
+            CultureInfo.InvariantCulture
+            ) + "%";
+
+            <div class="ad-revenue-row">
+
+                <span class="ad-revenue-label">
+
+                    @item.Nhan
+
+                </span>
+
+                <div class="ad-revenue-track">
+
+                    <div class="ad-revenue-bar"
+                         style="width:@width">
+                    </div>
+
+                </div>
+
+                <strong class="ad-revenue-value">
+
+                    @item.DoanhThu.ToString("N0", vanHoa) ₫
+
+                </strong>
+
+            </div>
+        }
+
+    </div>
+
+    @if (Model.TongDoanhThu == 0)
+    {
+        <div class="text-center text-muted mt-3">
+
+            Chưa có doanh thu trong khoảng thời gian này.
+
+        </div>
+    }
+
+    <div class="ad-table-footer">
+
+        Doanh thu tính từ @Model.DonHangHoanThanh
+        đơn hàng đã hoàn thành.
+
+    </div>
+
+</section>
+
+<!-- ================= THONG KE TRANG THAI VA DANH MUC ================= -->
+
+<div class="ad-report-grid">
+
+    <!-- TRANG THAI DON HANG -->
+
+    <section class="ad-crud-panel">
+
+        <div class="ad-crud-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-pie-chart"></i>
+
+                Trạng thái đơn hàng
+
+            </h2>
+
+        </div>
+
+        @foreach (var item in Model.DanhSachTrangThai)
+        {
+            var phanTram = Model.TongDonHang > 0
+            ? (decimal)item.SoLuong /
+            Model.TongDonHang * 100m
+            : 0;
+
+            var width = phanTram.ToString(
+            "0.##",
+            CultureInfo.InvariantCulture
+            ) + "%";
+
+            <div class="ad-report-progress-item">
+
+                <div class="ad-report-progress-heading">
+
+                    <span class="ad-order-status @QuanLyDonHangViewModel.MauTrangThai(item.TrangThai)">
+
+                        @QuanLyDonHangViewModel.TenTrangThai(item.TrangThai)
+
+                    </span>
+
+                    <strong>
+
+                        @item.SoLuong đơn
+                        (@phanTram.ToString("N1", vanHoa)%)
+
+                    </strong>
+
+                </div>
+
+                <div class="ad-report-progress-track">
+
+                    <div class="ad-report-progress-bar @QuanLyDonHangViewModel.MauTrangThai(item.TrangThai)"
+                         style="width:@width">
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </section>
+
+    <!-- SAN PHAM BAN THEO DANH MUC -->
+
+    <section class="ad-crud-panel">
+
+        <div class="ad-crud-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-grid"></i>
+
+                Sản phẩm bán theo danh mục
+
+            </h2>
+
+        </div>
+
+        @foreach (var item in Model.DanhSachDanhMuc)
+        {
+            var phanTram = tongSoLuong > 0
+            ? (decimal)item.SoLuongBan /
+            tongSoLuong * 100m
+            : 0;
+
+            var width = phanTram.ToString(
+            "0.##",
+            CultureInfo.InvariantCulture
+            ) + "%";
+
+            <div class="ad-report-progress-item">
+
+                <div class="ad-report-progress-heading">
+
+                    <span>@item.TenDanhMuc</span>
+
+                    <strong>
+
+                        @item.SoLuongBan sản phẩm
+
+                    </strong>
+
+                </div>
+
+                <div class="ad-report-progress-track">
+
+                    <div class="ad-report-progress-bar danh-muc"
+                         style="width:@width">
+                    </div>
+
+                </div>
+
+                <small class="text-muted">
+
+                    Doanh thu:
+                    @item.DoanhThu.ToString("N0", vanHoa) ₫
+
+                </small>
+
+            </div>
+        }
+
+        @if (!Model.DanhSachDanhMuc.Any())
+        {
+            <div class="text-center text-muted py-4">
+
+                Chưa có dữ liệu bán hàng.
+
+            </div>
+        }
+
+    </section>
+
+</div>
+
+<!-- ================= TOP 10 SAN PHAM ================= -->
+
+<section class="ad-crud-panel mt-4">
+
+    <div class="ad-crud-panel-heading">
+
+        <h2>
+
+            <i class="bi bi-trophy"></i>
+
+            Top 10 sản phẩm bán chạy
+
+        </h2>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table ad-crud-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Xếp hạng</th>
+
+                    <th>Mã sản phẩm</th>
+
+                    <th>Tên sản phẩm</th>
+
+                    <th>Số lượng bán</th>
+
+                    <th>Doanh thu</th>
+
+                    <th>Chi tiết</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @for (int i = 0; i < Model.SanPhamBanChay.Count; i++)
+                {
+                    var item = Model.SanPhamBanChay[i];
+
+                    <tr>
+
+                        <td>
+
+                            <span class="ad-report-rank rank-@(i + 1)">
+
+                                @(i + 1)
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            #@item.MaSanPham
+
+                        </td>
+
+                        <td>
+
+                            <strong>@item.TenSanPham</strong>
+
+                        </td>
+
+                        <td>
+
+                            <span class="ad-type-badge">
+
+                                @item.SoLuongBan sản phẩm
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <strong class="ad-product-price">
+
+                                @item.DoanhThu.ToString("N0", vanHoa) ₫
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <a asp-area="Admin"
+                               asp-controller="SanPham"
+                               asp-action="Sua"
+                               asp-route-ma="@item.MaSanPham"
+                               class="ad-action view"
+                               title="Xem thông tin sản phẩm">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.SanPhamBanChay.Any())
+                {
+                    <tr>
+
+                        <td colspan="6"
+                            class="text-center py-5">
+
+                            <i class="bi bi-inbox fs-2"></i>
+
+                            <p class="mt-2 mb-0">
+
+                                Chưa có sản phẩm được bán.
+
+                            </p>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

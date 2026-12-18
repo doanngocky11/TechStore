@@ -1,0 +1,270 @@
+﻿@model TechStore.ViewModels.HoSoViewModel
+
+@{
+    ViewData["Title"] = "Tài khoản của tôi";
+}
+
+<div class="container py-4">
+
+    <!-- DIEU HUONG -->
+
+    <div class="ts-breadcrumb">
+
+        <a asp-controller="TrangChu"
+           asp-action="Index">
+
+            Trang chủ
+
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Tài khoản của tôi</span>
+
+    </div>
+
+    <!-- TIEU DE -->
+
+    <div class="ts-page-heading">
+
+        <h1>
+
+            <i class="bi bi-person-circle me-2"></i>
+
+            Tài khoản của tôi
+
+        </h1>
+
+        <p>
+            Quản lý thông tin cá nhân và bảo mật tài khoản.
+        </p>
+
+    </div>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            @TempData["ThanhCong"]
+
+        </div>
+    }
+
+    <div class="row g-4">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <div class="col-lg-4">
+
+            <div class="ts-profile-sidebar">
+
+                <div class="ts-profile-avatar">
+
+                    <i class="bi bi-person-fill"></i>
+
+                </div>
+
+                <h2>@Model.HoTen</h2>
+
+                <p>@Model.Email</p>
+
+                <span class="ts-profile-role">
+
+                    Khách hàng
+
+                </span>
+
+                <div class="ts-profile-joined">
+
+                    <i class="bi bi-calendar3 me-1"></i>
+
+                    Tham gia từ
+                    @Model.NgayTao.ToString("dd/MM/yyyy")
+
+                </div>
+
+                <hr />
+
+                <!-- MENU -->
+
+                <nav class="ts-profile-menu">
+
+                    <a asp-controller="HoSo"
+                       asp-action="Index"
+                       class="active">
+
+                        <i class="bi bi-person"></i>
+
+                        Thông tin cá nhân
+
+                    </a>
+
+                    <a asp-controller="DonHang"
+                       asp-action="Index">
+
+                        <i class="bi bi-receipt"></i>
+
+                        Đơn hàng của tôi
+
+                    </a>
+
+                    <a asp-controller="GioHang"
+                       asp-action="Index">
+
+                        <i class="bi bi-cart3"></i>
+
+                        Giỏ hàng
+
+                    </a>
+
+                    <a asp-controller="HoSo"
+                       asp-action="DoiMatKhau">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        Đổi mật khẩu
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+        <!-- ================= HO SO CA NHAN ================= -->
+
+        <div class="col-lg-8">
+
+            <div class="ts-profile-panel">
+
+                <h2 class="ts-profile-heading">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Thông tin cá nhân
+
+                </h2>
+
+                <form asp-controller="HoSo"
+                      asp-action="Index"
+                      asp-antiforgery="true"
+                      method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger">
+                    </div>
+
+                    <!-- HO TEN -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="HoTen"
+                               class="form-label">
+
+                            Họ và tên
+
+                        </label>
+
+                        <input asp-for="HoTen"
+                               class="form-control ts-input" />
+
+                        <span asp-validation-for="HoTen">
+                        </span>
+
+                    </div>
+
+                    <!-- EMAIL -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+
+                            Email đăng nhập
+
+                        </label>
+
+                        <input type="email"
+                               value="@Model.Email"
+                               class="form-control ts-input"
+                               readonly />
+
+                        <div class="ts-profile-note">
+
+                            Email đăng nhập không thể thay đổi.
+
+                        </div>
+
+                    </div>
+
+                    <!-- SO DIEN THOAI -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="SoDienThoai"
+                               class="form-label">
+
+                            Số điện thoại
+
+                        </label>
+
+                        <input asp-for="SoDienThoai"
+                               type="tel"
+                               class="form-control ts-input"
+                               placeholder="Nhập số điện thoại" />
+
+                        <span asp-validation-for="SoDienThoai">
+                        </span>
+
+                    </div>
+
+                    <!-- DIA CHI -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="DiaChi"
+                               class="form-label">
+
+                            Địa chỉ nhận hàng mặc định
+
+                        </label>
+
+                        <textarea asp-for="DiaChi"
+                                  class="form-control ts-input"
+                                  rows="4"
+                                  placeholder="Nhập địa chỉ của bạn">
+                        </textarea>
+
+                        <span asp-validation-for="DiaChi">
+                        </span>
+
+                    </div>
+
+                    <!-- LUU THONG TIN -->
+
+                    <button type="submit"
+                            class="btn ts-btn-primary">
+
+                        <i class="bi bi-floppy me-2"></i>
+
+                        Lưu thay đổi
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

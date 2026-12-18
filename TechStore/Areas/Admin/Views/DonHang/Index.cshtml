@@ -1,0 +1,364 @@
+﻿@using System.Globalization
+@using TechStore.Models
+@using TechStore.ViewModels
+
+@model QuanLyDonHangViewModel
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+
+    var vanHoa = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<!-- ================= TIEU DE ================= -->
+
+<div class="ad-crud-heading">
+
+    <div>
+
+        <h1>Quản lý đơn hàng</h1>
+
+        <p>
+            Theo dõi và xử lý đơn đặt hàng của khách hàng.
+        </p>
+
+    </div>
+
+</div>
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        @TempData["Loi"]
+
+    </div>
+}
+
+<!-- ================= THONG KE ================= -->
+
+<div class="ad-order-stats">
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon tim">
+            <i class="bi bi-receipt"></i>
+        </div>
+
+        <div>
+
+            <span>Đơn hàng tìm thấy</span>
+
+            <strong>
+                @Model.DanhSachDonHang.Count
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon vang">
+            <i class="bi bi-hourglass-split"></i>
+        </div>
+
+        <div>
+
+            <span>Chờ xác nhận</span>
+
+            <strong>
+                @Model.DanhSachDonHang.Count(x =>
+                x.TrangThai == TrangThaiDonHang.ChoXacNhan)
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon xanh-duong">
+            <i class="bi bi-truck"></i>
+        </div>
+
+        <div>
+
+            <span>Đang giao</span>
+
+            <strong>
+                @Model.DanhSachDonHang.Count(x =>
+                                x.TrangThai == TrangThaiDonHang.DangGiao)
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon xanh">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+
+            <span>Hoàn thành</span>
+
+            <strong>
+                @Model.DanhSachDonHang.Count(x =>
+                                x.TrangThai == TrangThaiDonHang.HoanThanh)
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+<section class="ad-crud-panel">
+
+    <!-- ================= BO LOC ================= -->
+
+    <form asp-area="Admin"
+          asp-controller="DonHang"
+          asp-action="Index"
+          method="get"
+          class="ad-order-filter">
+
+        <div class="ad-search-input">
+
+            <i class="bi bi-search"></i>
+
+            <input type="text"
+                   name="tuKhoa"
+                   value="@Model.TuKhoa"
+                   placeholder="Mã đơn, tên, số điện thoại..." />
+
+        </div>
+
+        <select name="trangThai"
+                class="form-select ad-form-input">
+
+            <option value="">
+                Tất cả trạng thái
+            </option>
+
+            @foreach (var tt in Enum.GetValues<TrangThaiDonHang>())
+            {
+                <option value="@tt"
+                        selected="@(Model.TrangThai == tt)">
+
+                    @QuanLyDonHangViewModel.TenTrangThai(tt)
+
+                </option>
+            }
+
+        </select>
+
+        <div>
+            <label for="tuNgay" class="small text-muted">
+                Từ ngày
+            </label>
+
+            <input type="date"
+                   id="tuNgay"
+                   name="tuNgay"
+                   value="@(Model.TuNgay?.ToString("yyyy-MM-dd"))"
+                   class="form-control ad-form-input" />
+        </div>
+
+        <div>
+            <label for="denNgay" class="small text-muted">
+                Đến ngày
+            </label>
+
+            <input type="date"
+                   id="denNgay"
+                   name="denNgay"
+                   value="@(Model.DenNgay?.ToString("yyyy-MM-dd"))"
+                   class="form-control ad-form-input" />
+        </div>
+
+        <button type="submit"
+                class="btn ad-btn-primary">
+
+            <i class="bi bi-funnel me-1"></i>
+
+            Lọc
+
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="DonHang"
+           asp-action="Index"
+           class="btn ad-btn-outline">
+
+            <i class="bi bi-arrow-clockwise"></i>
+
+        </a>
+
+    </form>
+
+    <!-- ================= DANH SACH DON HANG ================= -->
+
+    <div class="table-responsive">
+
+        <table class="table ad-crud-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Mã đơn</th>
+
+                    <th>Khách hàng</th>
+
+                    <th>Ngày đặt</th>
+
+                    <th>Tổng tiền</th>
+
+                    <th>Thanh toán</th>
+
+                    <th>Trạng thái</th>
+
+                    <th>Thao tác</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.DanhSachDonHang)
+                {
+                    <tr>
+
+                        <td>
+
+                            <strong class="ad-order-code">
+                                #@item.MaDonHang
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <div class="ad-order-customer">
+
+                                <div class="ad-crud-item-icon">
+
+                                    <i class="bi bi-person"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        @item.TenNguoiNhan
+                                    </strong>
+
+                                    <small>
+                                        @item.SoDienThoai
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+                                @item.NgayDat.ToString("dd/MM/yyyy")
+                            </strong>
+
+                            <small class="d-block text-muted">
+                                @item.NgayDat.ToString("HH:mm")
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            <strong class="ad-product-price">
+
+                                @item.TongTien.ToString("N0", vanHoa) ₫
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <span class="ad-type-badge">
+
+                                @item.PhuongThucThanhToan
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="ad-order-status @QuanLyDonHangViewModel.MauTrangThai(item.TrangThai)">
+
+                                @QuanLyDonHangViewModel.TenTrangThai(item.TrangThai)
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a asp-area="Admin"
+                               asp-controller="DonHang"
+                               asp-action="ChiTiet"
+                               asp-route-ma="@item.MaDonHang"
+                               class="btn ad-btn-outline btn-sm">
+
+                                <i class="bi bi-eye me-1"></i>
+
+                                Chi tiết
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (!Model.DanhSachDonHang.Any())
+                {
+                    <tr>
+
+                        <td colspan="7"
+                            class="text-center py-5">
+
+                            <i class="bi bi-inbox fs-2"></i>
+
+                            <p class="mt-2 mb-0">
+                                Không tìm thấy đơn hàng.
+                            </p>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="ad-table-footer">
+
+        Hiển thị @Model.DanhSachDonHang.Count đơn hàng.
+
+    </div>
+
+</section>

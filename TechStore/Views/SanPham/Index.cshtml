@@ -1,0 +1,182 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model TechStore.ViewModels.DanhSachSanPhamViewModel
+
+@{
+    ViewData["Title"] = "Linh kiện PC";
+}
+
+<div class="container py-4">
+
+    <div class="ts-page-heading">
+
+        <h1>Linh kiện máy tính</h1>
+
+        <p>
+            Khám phá hệ thống sản phẩm tại TechStore Aurora.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- BỘ LỌC -->
+        <div class="col-lg-3">
+
+            <form asp-action="Index"
+                  method="get"
+                  class="ts-filter-panel">
+
+                <h5 class="fw-bold mb-4">
+                    Bộ lọc sản phẩm
+                </h5>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tìm kiếm
+                    </label>
+
+                    <input asp-for="TuKhoa"
+                           class="form-control ts-input"
+                           placeholder="Tên linh kiện..." />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Danh mục
+                    </label>
+
+                    <select asp-for="MaDanhMuc"
+                            asp-items="@(new SelectList(
+                                                            Model.DanhMuc,
+                                                            "MaDanhMuc",
+                                                            "TenDanhMuc"))"
+                            class="form-select ts-input">
+
+                        <option value="">Tất cả danh mục</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Thương hiệu
+                    </label>
+
+                    <select asp-for="MaThuongHieu"
+                            asp-items="@(new SelectList(
+                                                            Model.ThuongHieu,
+                                                            "MaThuongHieu",
+                                                            "TenThuongHieu"))"
+                            class="form-select ts-input">
+
+                        <option value="">Tất cả thương hiệu</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Sắp xếp
+                    </label>
+
+                    <select asp-for="SapXep"
+                            class="form-select ts-input">
+
+                        <option value="">Mới nhất</option>
+                        <option value="gia-tang">Giá tăng dần</option>
+                        <option value="gia-giam">Giá giảm dần</option>
+                        <option value="ten-az">Tên A - Z</option>
+
+                    </select>
+
+                </div>
+
+                <button class="btn ts-btn-primary w-100"
+                        type="submit">
+                    Áp dụng bộ lọc
+                </button>
+
+                <a asp-action="Index"
+                   class="btn ts-btn-outline w-100 mt-2">
+                    Đặt lại
+                </a>
+
+            </form>
+
+        </div>
+
+        <!-- SẢN PHẨM -->
+        <div class="col-lg-9">
+
+            <div class="ts-result-bar">
+                Tìm thấy <strong>@Model.TongSanPham</strong>
+                sản phẩm
+            </div>
+
+            @if (Model.SanPham.Count == 0)
+            {
+                <div class="ts-filter-panel text-center py-5">
+                    Không tìm thấy sản phẩm phù hợp.
+                </div>
+            }
+            else
+            {
+                <div class="row g-3">
+
+                    @foreach (var item in Model.SanPham)
+                    {
+                        <div class="col-6 col-xl-4">
+
+                            <partial name="_TheSanPham"
+                                     model="item" />
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+            <!-- PHÂN TRANG -->
+            @if (Model.TongTrang > 1)
+            {
+                <nav aria-label="Phân trang sản phẩm">
+
+                    <ul class="pagination justify-content-center mt-4">
+
+                        @for (int i = 1; i <= Model.TongTrang; i++)
+                        {
+                            <li class="page-item
+                                        @(Model.TrangHienTai == i ? "active" : "")">
+
+                                <a class="page-link"
+                                   asp-action="Index"
+                                   asp-route-trang="@i"
+                                   asp-route-tuKhoa="@Model.TuKhoa"
+                                   asp-route-maDanhMuc="@Model.MaDanhMuc"
+                                   asp-route-maThuongHieu="@Model.MaThuongHieu"
+                                   asp-route-sapXep="@Model.SapXep">
+
+                                    @i
+
+                                </a>
+
+                            </li>
+                        }
+
+                    </ul>
+
+                </nav>
+            }
+
+        </div>
+
+    </div>
+
+</div>

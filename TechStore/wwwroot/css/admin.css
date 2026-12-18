@@ -1,0 +1,1895 @@
+﻿/* =========================================
+   TECHSTORE AURORA - ADMIN DESIGN SYSTEM
+========================================= */
+
+:root {
+    --ad-primary: #7C3AED;
+    --ad-pink: #DB2777;
+    --ad-text: #302040;
+    --ad-muted: #7A7085;
+    --ad-border: #EADFF3;
+    --ad-background: #F9F7FF;
+    --ad-white: #FFFFFF;
+    --ad-gradient: linear-gradient( 135deg, #7C3AED, #A855F7, #DB2777 );
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.ts-admin-body {
+    margin: 0;
+    color: var(--ad-text);
+    background: var(--ad-background);
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   BO CUC ADMIN
+========================================= */
+
+.ts-admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.ts-admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 250px;
+    background: white;
+    border-right: 1px solid var(--ad-border);
+    padding: 24px 16px;
+    overflow-y: auto;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+}
+
+.ts-admin-main {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* LOGO */
+
+.ts-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px 26px;
+    color: var(--ad-text);
+}
+
+.ts-admin-brand-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--ad-gradient);
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 5px 16px #A855F735;
+}
+
+.ts-admin-brand strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+    .ts-admin-brand strong span {
+        color: var(--ad-primary);
+    }
+
+.ts-admin-brand small {
+    display: block;
+    color: var(--ad-muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* SIDEBAR MENU */
+
+.ts-admin-menu-title {
+    color: #A398AF;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 15px 12px;
+}
+
+.ts-admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .ts-admin-menu a,
+    .ts-admin-menu button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+        border: none;
+        border-radius: 11px;
+        background: transparent;
+        color: var(--ad-muted);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        width: 100%;
+        text-align: left;
+        transition: 0.2s ease;
+    }
+
+        .ts-admin-menu a i,
+        .ts-admin-menu button i {
+            font-size: 18px;
+        }
+
+        .ts-admin-menu a:hover,
+        .ts-admin-menu button:hover,
+        .ts-admin-menu a.active {
+            color: var(--ad-primary);
+            background: #F3E8FF;
+        }
+
+        .ts-admin-menu a.active {
+            font-weight: 700;
+        }
+
+.ts-admin-sidebar-footer {
+    margin-top: auto;
+    padding: 24px 12px 0;
+    color: var(--ad-muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ts-admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 76px;
+    padding: 16px 28px;
+    background: white;
+    border-bottom: 1px solid var(--ad-border);
+}
+
+    .ts-admin-header small {
+        color: var(--ad-muted);
+        font-size: 11px;
+    }
+
+    .ts-admin-header h1 {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 4px 0 0;
+    }
+
+.ts-admin-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .ts-admin-account strong {
+        display: block;
+        font-size: 13px;
+        color: var(--ad-text);
+    }
+
+    .ts-admin-account small {
+        display: block;
+        margin-top: 3px;
+    }
+
+.ts-admin-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--ad-gradient);
+    color: white;
+    font-size: 20px;
+}
+
+.ts-admin-menu-toggle {
+    display: none;
+    border: none;
+    background: #F3E8FF;
+    border-radius: 10px;
+    color: var(--ad-primary);
+    font-size: 24px;
+    padding: 6px 12px;
+}
+
+.ts-admin-content {
+    flex: 1;
+    padding: 28px;
+}
+
+.ts-admin-footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--ad-muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.ts-admin-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 26px;
+    background: linear-gradient( 120deg, #FCE7F3, #EDE9FE );
+    border-radius: 20px;
+    margin-bottom: 26px;
+}
+
+    .ts-admin-welcome h2 {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .ts-admin-welcome p {
+        font-size: 13px;
+        color: var(--ad-muted);
+        margin: 0;
+    }
+
+.ts-admin-today {
+    padding: 12px;
+    border-radius: 11px;
+    color: var(--ad-primary);
+    background: #FFFFFFB0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* THE THONG KE */
+
+.ts-admin-stat-card {
+    height: 100%;
+    background: white;
+    border: 1px solid var(--ad-border);
+    border-radius: 18px;
+    padding: 22px;
+    transition: 0.2s ease;
+}
+
+    .ts-admin-stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px #A855F718;
+    }
+
+.ts-admin-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+    .ts-admin-stat-icon.pink {
+        color: #DB2777;
+        background: #FCE7F3;
+    }
+
+    .ts-admin-stat-icon.purple {
+        color: #7C3AED;
+        background: #EDE9FE;
+    }
+
+    .ts-admin-stat-icon.blue {
+        color: #2563EB;
+        background: #DBEAFE;
+    }
+
+    .ts-admin-stat-icon.green {
+        color: #16A34A;
+        background: #DCFCE7;
+    }
+
+.ts-admin-stat-card > span {
+    display: block;
+    color: var(--ad-muted);
+    font-size: 13px;
+}
+
+.ts-admin-stat-card > strong {
+    display: block;
+    color: var(--ad-text);
+    font-size: 29px;
+    font-weight: 800;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+    .ts-admin-stat-card > strong.ts-admin-revenue {
+        color: var(--ad-pink);
+        font-size: 22px;
+    }
+
+.ts-admin-stat-card small {
+    color: var(--ad-muted);
+    font-size: 11px;
+}
+
+/* PANEL CHUNG */
+
+.ts-admin-panel {
+    background: white;
+    border: 1px solid var(--ad-border);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.ts-admin-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ad-text);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 23px;
+}
+
+    .ts-admin-panel-title i {
+        color: var(--ad-primary);
+        font-size: 20px;
+    }
+
+.ts-admin-muted {
+    color: var(--ad-muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   BIEU DO DOANH THU
+========================================= */
+
+.ts-admin-chart-item,
+.ts-admin-status-item {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.ts-admin-chart-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ad-muted);
+    margin-bottom: 10px;
+}
+
+    .ts-admin-chart-label strong {
+        color: var(--ad-text);
+        font-size: 12px;
+    }
+
+.ts-admin-chart-track {
+    width: 100%;
+    height: 12px;
+    background: #F3E8FF;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ts-admin-chart-bar {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--ad-gradient);
+}
+
+.ts-admin-status-bar {
+    height: 100%;
+    border-radius: 20px;
+}
+
+    .ts-admin-status-bar.waiting {
+        background: #F59E0B;
+    }
+
+    .ts-admin-status-bar.confirmed {
+        background: #8B5CF6;
+    }
+
+    .ts-admin-status-bar.shipping {
+        background: #3B82F6;
+    }
+
+    .ts-admin-status-bar.completed {
+        background: #22C55E;
+    }
+
+    .ts-admin-status-bar.cancelled {
+        background: #EC4899;
+    }
+
+.ts-admin-empty {
+    text-align: center;
+    color: var(--ad-muted);
+    padding: 40px 15px;
+    background: #FAF5FF;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+/* =========================================
+   TABLE ADMIN
+========================================= */
+
+.ts-admin-table {
+    font-size: 13px;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+    .ts-admin-table thead th {
+        background: #F9F5FF;
+        color: var(--ad-muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 15px;
+        white-space: nowrap;
+        border-color: var(--ad-border);
+    }
+
+    .ts-admin-table tbody td {
+        padding: 16px 15px;
+        color: var(--ad-text);
+        border-color: var(--ad-border);
+    }
+
+    .ts-admin-table tbody tr:hover td {
+        background: #FCFAFF;
+    }
+
+    .ts-admin-table tbody td.ts-admin-money {
+        color: var(--ad-pink);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .ts-admin-table tbody td.ts-admin-order-code {
+        color: var(--ad-primary);
+        font-weight: 700;
+    }
+
+.ts-admin-rank {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--ad-primary);
+    background: #F3E8FF;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+/* TRANG THAI DON HANG */
+
+.ts-admin-badge {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .ts-admin-badge.ChoXacNhan {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .ts-admin-badge.DaXacNhan {
+        background: #EDE9FE;
+        color: #6D28D9;
+    }
+
+    .ts-admin-badge.DangGiao {
+        background: #DBEAFE;
+        color: #1D4ED8;
+    }
+
+    .ts-admin-badge.HoanThanh {
+        background: #DCFCE7;
+        color: #166534;
+    }
+
+    .ts-admin-badge.DaHuy {
+        background: #FFE4E6;
+        color: #BE123C;
+    }
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .ts-admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 10px 0 35px #30204020;
+    }
+
+        .ts-admin-sidebar.show {
+            transform: translateX(0);
+        }
+
+    .ts-admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .ts-admin-menu-toggle {
+        display: block;
+    }
+
+    .ts-admin-content {
+        padding: 18px;
+    }
+
+    .ts-admin-header {
+        padding: 15px 18px;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .ts-admin-content {
+        padding: 14px;
+    }
+
+    .ts-admin-panel {
+        padding: 16px;
+    }
+
+    .ts-admin-stat-card {
+        padding: 17px;
+    }
+
+    .ts-admin-welcome {
+        padding: 20px;
+    }
+
+        .ts-admin-welcome h2 {
+            font-size: 20px;
+        }
+
+    .ts-admin-account > div:last-child {
+        display: none;
+    }
+}
+/* =========================================
+   QUAN LY DANH MUC VA THUONG HIEU
+========================================= */
+
+.ad-crud-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+    .ad-crud-heading h1 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #302040;
+        margin-bottom: 8px;
+    }
+
+    .ad-crud-heading p {
+        color: #81748e;
+        font-size: 14px;
+        margin: 0;
+    }
+
+
+/* ================= THONG KE ================= */
+
+.ad-crud-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.ad-crud-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #eadff3;
+    border-radius: 18px;
+}
+
+.ad-crud-stat-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+    .ad-crud-stat-icon.tim {
+        background: #f0e7ff;
+        color: #7c3aed;
+    }
+
+    .ad-crud-stat-icon.xanh {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    .ad-crud-stat-icon.hong {
+        background: #fce7f3;
+        color: #db2777;
+    }
+
+.ad-crud-stat span {
+    display: block;
+    font-size: 13px;
+    color: #81748e;
+}
+
+.ad-crud-stat strong {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    color: #302040;
+}
+
+
+/* ================= BO CUC ================= */
+
+.ad-crud-grid {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.ad-crud-panel {
+    background: #fff;
+    border: 1px solid #eadff3;
+    border-radius: 20px;
+    padding: 24px;
+    min-width: 0;
+    box-shadow: 0 5px 20px rgba(86, 44, 130, .035);
+}
+
+.ad-crud-panel-heading {
+    margin-bottom: 24px;
+}
+
+    .ad-crud-panel-heading h2 {
+        font-size: 17px;
+        color: #302040;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .ad-crud-panel-heading i {
+        color: #9333ea;
+        margin-right: 8px;
+    }
+
+
+/* ================= FORM ================= */
+
+.ad-form-group {
+    margin-bottom: 20px;
+}
+
+    .ad-form-group label {
+        display: block;
+        color: #302040;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+.ad-form-input {
+    background-color: #fcfaff;
+    border: 1px solid #e8def1;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 12px 14px;
+    color: #302040;
+}
+
+    .ad-form-input:focus {
+        border-color: #a855f7;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, .1);
+    }
+
+    .ad-form-input::placeholder {
+        color: #aaa0b5;
+    }
+
+.ad-form-group textarea {
+    resize: vertical;
+}
+
+
+/* ================= BUTTON ================= */
+
+.ad-btn-primary {
+    background: linear-gradient( 110deg, #7c3aed, #a855f7, #db2777 );
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+    .ad-btn-primary:hover {
+        color: #fff;
+        filter: brightness(1.07);
+        box-shadow: 0 5px 15px rgba(124, 58, 237, .2);
+    }
+
+.ad-btn-outline {
+    background: #fff;
+    border: 1px solid #e8def1;
+    color: #7c3aed;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .ad-btn-outline:hover {
+        background: #f4eaff;
+        color: #7c3aed;
+    }
+
+
+/* ================= TIM KIEM ================= */
+
+.ad-search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.ad-search-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 160px;
+    border: 1px solid #e8def1;
+    background: #fcfaff;
+    border-radius: 10px;
+    padding: 0 12px;
+    color: #9d8db0;
+}
+
+    .ad-search-input input {
+        width: 100%;
+        outline: none;
+        border: 0;
+        background: transparent;
+        padding: 12px 0;
+        font-size: 13px;
+        color: #302040;
+    }
+
+
+/* ================= TABLE ================= */
+
+.ad-crud-table {
+    vertical-align: middle;
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+    .ad-crud-table thead th {
+        background: #f8f4fd;
+        color: #79658b;
+        padding: 14px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        border-bottom: none;
+        white-space: nowrap;
+    }
+
+    .ad-crud-table tbody td {
+        padding: 16px 12px;
+        color: #302040;
+        border-color: #f0eaf5;
+    }
+
+.ad-crud-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+}
+
+    .ad-crud-name strong {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .ad-crud-name small {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 11px;
+        color: #95879f;
+        margin-top: 4px;
+        max-width: 180px;
+    }
+
+.ad-crud-item-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #9333ea;
+    background: linear-gradient( 135deg, #fce7f3, #ede9fe );
+    font-size: 17px;
+}
+
+.ad-type-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #f3e8ff;
+    color: #7c3aed;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ================= TRANG THAI ================= */
+
+.ad-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+    .ad-status.active {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .ad-status.inactive {
+        background: #fce7f3;
+        color: #be185d;
+    }
+
+
+/* ================= THAO TAC ================= */
+
+.ad-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+    .ad-table-actions form {
+        margin: 0;
+    }
+
+.ad-action {
+    width: 33px;
+    height: 33px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    border: 0;
+    text-decoration: none;
+    transition: .2s;
+    cursor: pointer;
+}
+
+    .ad-action.edit {
+        background: #f3e8ff;
+        color: #7c3aed;
+    }
+
+    .ad-action.disable {
+        background: #fce7f3;
+        color: #db2777;
+    }
+
+    .ad-action.enable {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .ad-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, .07);
+    }
+
+.ad-table-footer {
+    font-size: 12px;
+    color: #81748e;
+    margin-top: 18px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1400px) {
+    .ad-crud-grid {
+        grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+    .ad-crud-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .ad-crud-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ad-crud-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ad-crud-heading h1 {
+        font-size: 22px;
+    }
+}
+/* =========================================
+   QUAN LY SAN PHAM
+========================================= */
+
+.ad-product-filter {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(120px, 1fr)) auto auto;
+    gap: 10px;
+    margin-bottom: 24px;
+    align-items: stretch;
+}
+
+
+/* ================= HINH ANH DANH SACH ================= */
+
+.ad-product-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 210px;
+}
+
+.ad-product-image {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #eadff3;
+    border-radius: 12px;
+    background: linear-gradient( 135deg, #fce7f3, #ede9fe );
+    display: grid;
+    place-items: center;
+}
+
+    .ad-product-image > i {
+        color: #a855f7;
+        font-size: 22px;
+    }
+
+    .ad-product-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #fff;
+        padding: 3px;
+    }
+
+.ad-product-name strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #302040;
+}
+
+.ad-product-name small {
+    display: block;
+    font-size: 11px;
+    color: #95879f;
+    margin-top: 5px;
+}
+
+.ad-product-price {
+    color: #db2777;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* ================= TON KHO ================= */
+
+.ad-stock {
+    display: inline-block;
+    min-width: 30px;
+    text-align: center;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+    .ad-stock.con-hang {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .ad-stock.sap-het {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .ad-stock.het-hang {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+.ad-action.view {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+
+/* ================= FORM SAN PHAM ================= */
+
+.ad-product-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* ================= XEM TRUOC HINH ANH ================= */
+
+.ad-image-preview {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient( 135deg, #fdf2f8, #f3e8ff );
+    border: 1px dashed #d8b4fe;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+    .ad-image-preview #anhMacDinh {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        color: #a78bba;
+        font-size: 13px;
+    }
+
+        .ad-image-preview #anhMacDinh i {
+            font-size: 48px;
+            color: #a855f7;
+        }
+
+    .ad-image-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #fff;
+    }
+
+
+/* ================= THONG SO KY THUAT ================= */
+
+.ad-spec-note {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #f5edff;
+    border: 1px solid #eadcff;
+    color: #7c3aed;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+    .ad-spec-note i {
+        margin-right: 6px;
+    }
+
+.ad-product-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 0;
+}
+
+    .ad-product-form-actions .btn {
+        min-width: 130px;
+    }
+
+.ad-crud-panel .field-validation-error {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.ad-crud-panel .input-validation-error {
+    border-color: #dc2626;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1400px) {
+
+    .ad-product-filter {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ad-product-form-grid {
+        grid-template-columns: minmax(0, 1fr) 280px;
+    }
+}
+
+@media (max-width: 992px) {
+
+    .ad-product-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ad-image-preview {
+        max-width: 320px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ad-product-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .ad-crud-heading {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+/* =========================================
+   QUAN LY DON HANG
+========================================= */
+
+.ad-order-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.ad-crud-stat-icon.vang {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.ad-crud-stat-icon.xanh-duong {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+
+/* ================= BO LOC ================= */
+
+.ad-order-filter {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(140px, 1fr) minmax(130px, 1fr) minmax(130px, 1fr) auto auto;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 24px;
+}
+
+
+/* ================= THONG TIN DON HANG ================= */
+
+.ad-order-code {
+    color: #7c3aed;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ad-order-customer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+}
+
+    .ad-order-customer strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .ad-order-customer small {
+        display: block;
+        margin-top: 4px;
+        color: #95879f;
+        font-size: 11px;
+    }
+
+
+/* ================= TRANG THAI ================= */
+
+.ad-order-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .ad-order-status.cho-xac-nhan {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .ad-order-status.da-xac-nhan {
+        background: #ede9fe;
+        color: #7c3aed;
+    }
+
+    .ad-order-status.dang-giao {
+        background: #dbeafe;
+        color: #2563eb;
+    }
+
+    .ad-order-status.hoan-thanh {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .ad-order-status.da-huy {
+        background: #fce7f3;
+        color: #be185d;
+    }
+
+
+/* ================= CHI TIET DON HANG ================= */
+
+.ad-order-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 24px;
+}
+
+    .ad-order-detail-grid > div {
+        min-width: 0;
+    }
+
+.ad-order-current-status {
+    padding: 18px;
+    background: #faf7ff;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+    .ad-order-current-status .ad-order-status {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+
+/* ================= TONG THANH TOAN ================= */
+
+.ad-order-total {
+    max-width: 400px;
+    margin-left: auto;
+    padding-top: 20px;
+}
+
+    .ad-order-total > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        font-size: 13px;
+        color: #79658b;
+    }
+
+        .ad-order-total > div strong {
+            color: #302040;
+        }
+
+    .ad-order-total .ad-order-total-final {
+        border-top: 1px dashed #ddcbea;
+        margin-top: 8px;
+        padding-top: 18px;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+.ad-order-total-final strong {
+    color: #db2777 !important;
+    font-size: 22px;
+}
+
+
+/* ================= THONG TIN KHACH HANG ================= */
+
+.ad-order-info > div {
+    margin-bottom: 16px;
+}
+
+    .ad-order-info > div:last-child {
+        margin-bottom: 0;
+    }
+
+.ad-order-info span {
+    display: block;
+    color: #95879f;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.ad-order-info strong {
+    display: block;
+    font-size: 13px;
+    color: #302040;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+
+/* ================= THANH TOAN ================= */
+
+.ad-payment-card {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+    .ad-payment-card > i {
+        font-size: 28px;
+        color: #16a34a;
+    }
+
+    .ad-payment-card strong {
+        display: block;
+        font-size: 14px;
+        color: #15803d;
+    }
+
+    .ad-payment-card small {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        color: #499466;
+    }
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1400px) {
+
+    .ad-order-filter {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ad-order-detail-grid {
+        grid-template-columns: minmax(0, 1fr) 290px;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .ad-order-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ad-order-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ad-order-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ad-order-filter {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   QUAN LY KHACH HANG
+========================================= */
+
+.ad-customer-filter {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) minmax(150px, 1fr) auto auto;
+    gap: 12px;
+    margin-bottom: 24px;
+    align-items: stretch;
+}
+
+
+/* ================= AVATAR ================= */
+
+.ad-customer-name {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 200px;
+}
+
+.ad-customer-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient( 135deg, #fce7f3, #ede9fe );
+    color: #9333ea;
+    font-size: 18px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+}
+
+.ad-customer-name strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #302040;
+}
+
+.ad-customer-name small {
+    display: block;
+    color: #95879f;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+
+/* ================= CHI TIET KHACH HANG ================= */
+
+.ad-customer-detail-grid {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.ad-customer-profile {
+    text-align: center;
+    background: linear-gradient( 135deg, #fdf2f8, #f3e8ff );
+    border-radius: 16px;
+    padding: 25px 15px;
+}
+
+.ad-customer-avatar.large {
+    width: 80px;
+    height: 80px;
+    font-size: 34px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(124, 58, 237, .10);
+    margin: 0 auto 15px;
+}
+
+.ad-customer-profile h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #302040;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.ad-customer-profile p {
+    font-size: 12px;
+    color: #95879f;
+    margin-bottom: 12px;
+}
+
+.ad-customer-money {
+    color: #db2777 !important;
+    font-size: 20px !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* ================= KHOA TAI KHOAN ================= */
+
+.ad-btn-lock {
+    background: #fce7f3;
+    color: #be185d;
+    border: 1px solid #f9a8d4;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 18px;
+}
+
+    .ad-btn-lock:hover {
+        background: #db2777;
+        color: #fff;
+        border-color: #db2777;
+    }
+
+.ad-btn-unlock {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 18px;
+}
+
+    .ad-btn-unlock:hover {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+    }
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+
+    .ad-customer-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .ad-customer-filter {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ad-customer-filter {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   THONG KE VA BAO CAO
+========================================= */
+
+.ad-report-filter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+    gap: 15px;
+    align-items: end;
+}
+
+    .ad-report-filter label {
+        display: block;
+        font-size: 12px;
+        color: #79658b;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+
+/* ================= CHI SO TONG QUAN ================= */
+
+.ad-report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.ad-report-stat {
+    background: #fff;
+    border: 1px solid #eadff3;
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    box-shadow: 0 5px 20px rgba(86, 44, 130, .035);
+}
+
+    .ad-report-stat > span {
+        font-size: 12px;
+        color: #81748e;
+        font-weight: 500;
+    }
+
+    .ad-report-stat > strong {
+        font-size: 25px;
+        font-weight: 800;
+        color: #302040;
+        overflow-wrap: anywhere;
+    }
+
+    .ad-report-stat .ad-report-money {
+        font-size: 20px;
+        color: #db2777;
+    }
+
+
+/* ================= BIEU DO DOANH THU ================= */
+
+.ad-report-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 8px 5px;
+}
+
+.ad-revenue-row {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 135px;
+    align-items: center;
+    gap: 15px;
+}
+
+.ad-revenue-label {
+    color: #81748e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ad-revenue-track {
+    height: 24px;
+    background: #f5f0fb;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.ad-revenue-bar {
+    height: 100%;
+    border-radius: 7px;
+    background: linear-gradient( 90deg, #7c3aed, #a855f7, #ec4899 );
+    transition: width .35s ease;
+}
+
+.ad-revenue-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7c3aed;
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* ================= BO CUC THONG KE ================= */
+
+.ad-report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* ================= THANH TIEN DO ================= */
+
+.ad-report-progress-item {
+    margin-bottom: 22px;
+}
+
+    .ad-report-progress-item:last-child {
+        margin-bottom: 0;
+    }
+
+.ad-report-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+    .ad-report-progress-heading > span {
+        font-size: 12px;
+        color: #514260;
+    }
+
+    .ad-report-progress-heading strong {
+        font-size: 12px;
+        color: #302040;
+        font-weight: 600;
+    }
+
+.ad-report-progress-track {
+    height: 10px;
+    border-radius: 10px;
+    background: #f3eef8;
+    overflow: hidden;
+}
+
+.ad-report-progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width .3s;
+}
+
+    .ad-report-progress-bar.cho-xac-nhan {
+        background: #fbbf24;
+    }
+
+    .ad-report-progress-bar.da-xac-nhan {
+        background: #a78bfa;
+    }
+
+    .ad-report-progress-bar.dang-giao {
+        background: #60a5fa;
+    }
+
+    .ad-report-progress-bar.hoan-thanh {
+        background: #4ade80;
+    }
+
+    .ad-report-progress-bar.da-huy {
+        background: #f472b6;
+    }
+
+    .ad-report-progress-bar.danh-muc {
+        background: linear-gradient( 90deg, #c084fc, #ec4899 );
+    }
+
+
+/* ================= XEP HANG SAN PHAM ================= */
+
+.ad-report-rank {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #f3e8ff;
+    color: #7c3aed;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+    .ad-report-rank.rank-1 {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .ad-report-rank.rank-2 {
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .ad-report-rank.rank-3 {
+        background: #ffedd5;
+        color: #c2410c;
+    }
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1400px) {
+
+    .ad-report-stat > strong {
+        font-size: 22px;
+    }
+
+    .ad-report-stat .ad-report-money {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .ad-report-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ad-report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .ad-report-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ad-revenue-row {
+        grid-template-columns: 70px minmax(0, 1fr) 100px;
+        gap: 8px;
+    }
+
+    .ad-revenue-value {
+        font-size: 11px;
+    }
+
+    .ad-revenue-label {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ad-report-stats,
+    .ad-report-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .ad-revenue-track {
+        height: 16px;
+    }
+}

@@ -1,0 +1,390 @@
+﻿@using System.Globalization
+@using TechStore.ViewModels
+
+@model ChiTietKhachHangViewModel
+
+@{
+    ViewData["Title"] = "Chi tiết khách hàng";
+
+    var khach = Model.KhachHang;
+
+    var vanHoa = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<!-- ================= TIEU DE ================= -->
+
+<div class="ad-crud-heading">
+
+    <div>
+
+        <h1>Chi tiết khách hàng</h1>
+
+        <p>
+            Thông tin tài khoản #@khach.MaTaiKhoan
+        </p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="KhachHang"
+       asp-action="Index"
+       class="btn ad-btn-outline">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Quay lại
+
+    </a>
+
+</div>
+
+<!-- ================= THONG BAO ================= -->
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+
+        <i class="bi bi-check-circle me-2"></i>
+
+        @TempData["ThanhCong"]
+
+    </div>
+}
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        @TempData["Loi"]
+
+    </div>
+}
+
+<!-- ================= THONG KE ================= -->
+
+<div class="ad-crud-stats">
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon tim">
+            <i class="bi bi-bag-check"></i>
+        </div>
+
+        <div>
+
+            <span>Tổng đơn hàng</span>
+
+            <strong>@khach.TongDonHang</strong>
+
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon xanh">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+
+            <span>Đơn hoàn thành</span>
+
+            <strong>@khach.DonHangHoanThanh</strong>
+
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon hong">
+            <i class="bi bi-wallet2"></i>
+        </div>
+
+        <div>
+
+            <span>Tổng chi tiêu</span>
+
+            <strong class="ad-customer-money">
+
+                @khach.TongChiTieu.ToString("N0", vanHoa) ₫
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="ad-customer-detail-grid">
+
+    <!-- ================= THONG TIN TAI KHOAN ================= -->
+
+    <section class="ad-crud-panel">
+
+        <div class="ad-customer-profile">
+
+            <div class="ad-customer-avatar large">
+
+                @(string.IsNullOrWhiteSpace(khach.HoTen)
+                                ? "?"
+                                : khach.HoTen.Substring(0, 1).ToUpper())
+
+            </div>
+
+            <h2>@khach.HoTen</h2>
+
+            <p>Khách hàng TechStore</p>
+
+            @if (khach.HoatDong)
+            {
+                <span class="ad-status active">
+                    Đang hoạt động
+                </span>
+            }
+            else
+            {
+                <span class="ad-status inactive">
+                    Tài khoản đã khóa
+                </span>
+            }
+
+        </div>
+
+        <div class="ad-order-info mt-4">
+
+            <div>
+
+                <span>Mã tài khoản</span>
+
+                <strong>#@khach.MaTaiKhoan</strong>
+
+            </div>
+
+            <div>
+
+                <span>Email</span>
+
+                <strong>@khach.Email</strong>
+
+            </div>
+
+            <div>
+
+                <span>Số điện thoại</span>
+
+                <strong>
+
+                    @(khach.SoDienThoai ?? "Chưa cập nhật")
+
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>Địa chỉ</span>
+
+                <strong>
+
+                    @(khach.DiaChi ?? "Chưa cập nhật")
+
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>Ngày đăng ký</span>
+
+                <strong>
+
+                    @khach.NgayTao.ToString("dd/MM/yyyy HH:mm")
+
+                </strong>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <!-- KHOA VA MO KHOA -->
+
+        <form asp-area="Admin"
+              asp-controller="KhachHang"
+              asp-action="DoiTrangThai"
+              method="post"
+              onsubmit="return confirm('Bạn có chắc muốn thay đổi trạng thái tài khoản?');">
+
+            <input type="hidden"
+                   name="ma"
+                   value="@khach.MaTaiKhoan" />
+
+            <input type="hidden"
+                   name="hoatDong"
+                   value="@((!khach.HoatDong).ToString().ToLower())" />
+
+            @if (khach.HoatDong)
+            {
+                <button type="submit"
+                        class="btn ad-btn-lock w-100">
+
+                    <i class="bi bi-lock me-1"></i>
+
+                    Khóa tài khoản
+
+                </button>
+            }
+            else
+            {
+                <button type="submit"
+                        class="btn ad-btn-unlock w-100">
+
+                    <i class="bi bi-unlock me-1"></i>
+
+                    Mở khóa tài khoản
+
+                </button>
+            }
+
+        </form>
+
+    </section>
+
+    <!-- ================= LICH SU MUA HANG ================= -->
+
+    <section class="ad-crud-panel">
+
+        <div class="ad-crud-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-clock-history"></i>
+
+                Lịch sử mua hàng
+
+            </h2>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table ad-crud-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Mã đơn</th>
+
+                        <th>Ngày đặt</th>
+
+                        <th>Tổng tiền</th>
+
+                        <th>Trạng thái</th>
+
+                        <th>Chi tiết</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.DanhSachDonHang)
+                    {
+                        <tr>
+
+                            <td>
+
+                                <strong class="ad-order-code">
+
+                                    #@item.MaDonHang
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                @item.NgayDat.ToString("dd/MM/yyyy")
+
+                            </td>
+
+                            <td>
+
+                                <strong class="ad-product-price">
+
+                                    @item.TongTien.ToString("N0", vanHoa) ₫
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                <span class="ad-order-status @QuanLyDonHangViewModel.MauTrangThai(item.TrangThai)">
+
+                                    @QuanLyDonHangViewModel.TenTrangThai(item.TrangThai)
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a asp-area="Admin"
+                                   asp-controller="DonHang"
+                                   asp-action="ChiTiet"
+                                   asp-route-ma="@item.MaDonHang"
+                                   class="ad-action view"
+                                   title="Xem đơn hàng">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                    @if (!Model.DanhSachDonHang.Any())
+                    {
+                        <tr>
+
+                            <td colspan="5"
+                                class="text-center py-5">
+
+                                <i class="bi bi-bag fs-2"></i>
+
+                                <p class="mt-2 mb-0">
+
+                                    Khách hàng chưa có đơn hàng.
+
+                                </p>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="ad-table-footer">
+
+            Tổng cộng @Model.DanhSachDonHang.Count đơn hàng.
+
+        </div>
+
+    </section>
+
+</div>

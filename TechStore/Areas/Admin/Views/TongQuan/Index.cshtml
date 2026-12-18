@@ -1,0 +1,508 @@
+﻿@using System.Globalization
+@model TechStore.ViewModels.TongQuanViewModel
+
+@{
+    ViewData["Title"] = "Tổng quan";
+
+    var viVN = CultureInfo.GetCultureInfo("vi-VN");
+
+    var maxDoanhThu = Model.DoanhThuTheoThang
+        .Select(x => x.DoanhThu)
+        .DefaultIfEmpty(0m)
+        .Max();
+
+    string TenTrangThai(string trangThai)
+    {
+        return trangThai switch
+        {
+            "ChoXacNhan" => "Chờ xác nhận",
+            "DaXacNhan" => "Đã xác nhận",
+            "DangGiao" => "Đang giao",
+            "HoanThanh" => "Hoàn thành",
+            "DaHuy" => "Đã hủy",
+            _ => trangThai
+        };
+    }
+
+    var cacTrangThai = new[]
+    {
+        new {
+            Ten = "Chờ xác nhận",
+            SoLuong = Model.DonChoXacNhan,
+            Mau = "waiting"
+        },
+        new {
+            Ten = "Đã xác nhận",
+            SoLuong = Model.DonDaXacNhan,
+            Mau = "confirmed"
+        },
+        new {
+            Ten = "Đang giao",
+            SoLuong = Model.DonDangGiao,
+            Mau = "shipping"
+        },
+        new {
+            Ten = "Hoàn thành",
+            SoLuong = Model.DonHoanThanh,
+            Mau = "completed"
+        },
+        new {
+            Ten = "Đã hủy",
+            SoLuong = Model.DonDaHuy,
+            Mau = "cancelled"
+        }
+    };
+}
+
+<!-- ================= LOI CHAO ================= -->
+
+<div class="ts-admin-welcome">
+
+    <div>
+
+        <h2>Xin chào, @User.Identity?.Name</h2>
+
+        <p>
+
+            Theo dõi hoạt động kinh doanh
+            của TechStore Aurora.
+
+        </p>
+
+    </div>
+
+    <div class="ts-admin-today">
+
+        <i class="bi bi-calendar3 me-2"></i>
+
+        @DateTime.Now.ToString("dd/MM/yyyy")
+
+    </div>
+
+</div>
+
+<!-- ================= THE THONG KE ================= -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="ts-admin-stat-card">
+
+            <div class="ts-admin-stat-icon pink">
+
+                <i class="bi bi-cash-stack"></i>
+
+            </div>
+
+            <span>Tổng doanh thu</span>
+
+            <strong class="ts-admin-revenue">
+
+                @Model.TongDoanhThu.ToString("N0", viVN) ₫
+
+            </strong>
+
+            <small>
+                Đơn hàng đã hoàn thành
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="ts-admin-stat-card">
+
+            <div class="ts-admin-stat-icon purple">
+
+                <i class="bi bi-bag-check"></i>
+
+            </div>
+
+            <span>Tổng đơn hàng</span>
+
+            <strong>
+
+                @Model.TongDonHang
+
+            </strong>
+
+            <small>
+                @Model.DonChoXacNhan đơn chờ xác nhận
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="ts-admin-stat-card">
+
+            <div class="ts-admin-stat-icon blue">
+
+                <i class="bi bi-box-seam"></i>
+
+            </div>
+
+            <span>Tổng sản phẩm</span>
+
+            <strong>
+
+                @Model.TongSanPham
+
+            </strong>
+
+            <small>
+                Linh kiện trong hệ thống
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="ts-admin-stat-card">
+
+            <div class="ts-admin-stat-icon green">
+
+                <i class="bi bi-people"></i>
+
+            </div>
+
+            <span>Tổng khách hàng</span>
+
+            <strong>
+
+                @Model.TongKhachHang
+
+            </strong>
+
+            <small>
+                Tài khoản khách hàng
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= DOANH THU VA TRANG THAI ================= -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-7">
+
+        <section class="ts-admin-panel h-100">
+
+            <h2 class="ts-admin-panel-title">
+
+                <i class="bi bi-bar-chart"></i>
+
+                Doanh thu 6 tháng gần nhất
+
+            </h2>
+
+            <p class="ts-admin-muted">
+
+                Doanh thu đơn hàng hoàn thành,
+                phân nhóm theo tháng đặt hàng.
+
+            </p>
+
+            @if (maxDoanhThu == 0)
+            {
+                <div class="ts-admin-empty">
+
+                    Chưa có doanh thu trong giai đoạn này.
+
+                </div>
+            }
+            else
+            {
+                <div class="ts-admin-chart">
+
+                    @foreach (var item in Model.DoanhThuTheoThang)
+                    {
+                        var phanTram =
+                        item.DoanhThu / maxDoanhThu * 100;
+
+                        <div class="ts-admin-chart-item">
+
+                            <div class="ts-admin-chart-label">
+
+                                <span>
+
+                                    T@item.Thang/@item.Nam
+
+                                </span>
+
+                                <strong>
+
+                                    @item.DoanhThu.ToString("N0", viVN) ₫
+
+                                </strong>
+
+                            </div>
+
+                            <div class="ts-admin-chart-track">
+
+                                <div class="ts-admin-chart-bar"
+                                     style="width: @(phanTram.ToString("0.##", CultureInfo.InvariantCulture))%;">
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </section>
+
+    </div>
+
+    <!-- TRANG THAI DON HANG -->
+
+    <div class="col-lg-5">
+
+        <section class="ts-admin-panel h-100">
+
+            <h2 class="ts-admin-panel-title">
+
+                <i class="bi bi-pie-chart"></i>
+
+                Trạng thái đơn hàng
+
+            </h2>
+
+            @foreach (var item in cacTrangThai)
+            {
+                var phanTram = Model.TongDonHang > 0
+                ? (decimal)item.SoLuong
+                / Model.TongDonHang * 100
+                : 0;
+
+                <div class="ts-admin-status-item">
+
+                    <div class="ts-admin-chart-label">
+
+                        <span>@item.Ten</span>
+
+                        <strong>@item.SoLuong đơn</strong>
+
+                    </div>
+
+                    <div class="ts-admin-chart-track">
+
+                        <div class="ts-admin-status-bar @item.Mau"
+                             style="width: @(phanTram.ToString("0.##", CultureInfo.InvariantCulture))%;">
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- ================= TOP 5 SAN PHAM ================= -->
+
+<section class="ts-admin-panel mb-4">
+
+    <h2 class="ts-admin-panel-title">
+
+        <i class="bi bi-trophy"></i>
+
+        Top 5 sản phẩm bán chạy
+
+    </h2>
+
+    <div class="table-responsive">
+
+        <table class="table ts-admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>STT</th>
+
+                    <th>Sản phẩm</th>
+
+                    <th>Số lượng đã bán</th>
+
+                    <th>Doanh thu</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.SanPhamBanChay.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4">
+
+                            Chưa có dữ liệu bán hàng.
+
+                        </td>
+                    </tr>
+                }
+
+                @for (int i = 0;
+                                i < Model.SanPhamBanChay.Count;
+                                i++)
+                {
+                    var item = Model.SanPhamBanChay[i];
+
+                    <tr>
+
+                        <td>
+
+                            <span class="ts-admin-rank">
+
+                                @(i + 1)
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                @item.TenSanPham
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            @item.SoLuongDaBan
+
+                        </td>
+
+                        <td class="ts-admin-money">
+
+                            @item.DoanhThu.ToString("N0", viVN) ₫
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ================= DON HANG GAN DAY ================= -->
+
+<section class="ts-admin-panel">
+
+    <h2 class="ts-admin-panel-title">
+
+        <i class="bi bi-clock-history"></i>
+
+        Đơn hàng gần đây
+
+    </h2>
+
+    <div class="table-responsive">
+
+        <table class="table ts-admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Mã đơn hàng</th>
+
+                    <th>Người nhận</th>
+
+                    <th>Ngày đặt</th>
+
+                    <th>Tổng tiền</th>
+
+                    <th>Trạng thái</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.DonHangGanDay.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5">
+
+                            Chưa có đơn hàng.
+
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var item in Model.DonHangGanDay)
+                {
+                    <tr>
+
+                        <td class="ts-admin-order-code">
+
+                            #DH@(item.MaDonHang.ToString("D6"))
+
+                        </td>
+
+                        <td>
+
+                            @item.TenNguoiNhan
+
+                        </td>
+
+                        <td>
+
+                            @item.NgayDat.ToString("dd/MM/yyyy")
+
+                        </td>
+
+                        <td class="ts-admin-money">
+
+                            @item.TongTien.ToString("N0", viVN) ₫
+
+                        </td>
+
+                        <td>
+
+                            <span class="ts-admin-badge @item.TrangThai">
+
+                                @TenTrangThai(item.TrangThai.ToString())
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

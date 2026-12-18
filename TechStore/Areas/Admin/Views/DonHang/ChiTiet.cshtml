@@ -1,0 +1,468 @@
+﻿@using System.Globalization
+@using TechStore.Models
+@using TechStore.ViewModels
+
+@model TechStore.Models.DonHang
+
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.MaDonHang}";
+
+    var vanHoa = CultureInfo.GetCultureInfo("vi-VN");
+
+    var danhSachTrangThai =
+        Enum.GetValues<TrangThaiDonHang>()
+        .Where(x => QuanLyDonHangViewModel.CoTheChuyen(
+            Model.TrangThai, x))
+        .ToList();
+}
+
+<!-- ================= TIEU DE ================= -->
+
+<div class="ad-crud-heading">
+
+    <div>
+
+        <h1>Đơn hàng #@Model.MaDonHang</h1>
+
+        <p>
+
+            Ngày đặt:
+
+            @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
+
+        </p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="DonHang"
+       asp-action="Index"
+       class="btn ad-btn-outline">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Quay lại
+
+    </a>
+
+</div>
+
+<!-- ================= THONG BAO ================= -->
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+
+        <i class="bi bi-check-circle me-2"></i>
+
+        @TempData["ThanhCong"]
+
+    </div>
+}
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        @TempData["Loi"]
+
+    </div>
+}
+
+<!-- ================= NOI DUNG ================= -->
+
+<div class="ad-order-detail-grid">
+
+    <!-- COT TRAI -->
+
+    <div>
+
+        <!-- ================= SAN PHAM ================= -->
+
+        <section class="ad-crud-panel">
+
+            <div class="ad-crud-panel-heading">
+
+                <h2>
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Sản phẩm trong đơn hàng
+
+                </h2>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table ad-crud-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sản phẩm</th>
+
+                            <th>Đơn giá</th>
+
+                            <th>SL</th>
+
+                            <th>Thành tiền</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.ChiTietDonHang)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <div class="ad-product-name">
+
+                                        <div class="ad-product-image">
+
+                                            <i class="bi bi-box-seam"></i>
+
+                                            @if (!string.IsNullOrWhiteSpace(item.SanPham?.HinhAnh))
+                                            {
+                                                <img src="@Url.Content(item.SanPham.HinhAnh)"
+                                                     alt="@item.TenSanPham"
+                                                     onerror="this.remove()" />
+                                            }
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            @item.TenSanPham
+                                        </strong>
+
+                                        <small>
+                                            Mã SP: @item.MaSanPham
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                @item.DonGia.ToString("N0", vanHoa) ₫
+
+                            </td>
+
+                            <td>
+
+                                @item.SoLuong
+
+                            </td>
+
+                            <td>
+
+                                <strong class="ad-product-price">
+
+                                    @((item.DonGia * item.SoLuong)
+                                                                        .ToString("N0", vanHoa)) ₫
+
+                                </strong>
+
+                                </td>
+
+                            </tr>
+                                                }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- TONG TIEN -->
+
+            <div class="ad-order-total">
+
+                <div>
+
+                    <span>Tạm tính</span>
+
+                    <strong>
+                        @Model.ChiTietDonHang.Sum(x =>
+                        x.DonGia* x.SoLuong)
+                        .ToString("N0", vanHoa) ₫
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Phí vận chuyển</span>
+
+                    <strong>Miễn phí</strong>
+
+                </div>
+
+                <div class="ad-order-total-final">
+
+                    <span>Tổng thanh toán</span>
+
+                    <strong>
+
+                        @Model.TongTien.ToString("N0", vanHoa) ₫
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= GHI CHU ================= -->
+
+        <section class="ad-crud-panel mt-4">
+
+            <div class="ad-crud-panel-heading">
+
+                <h2>
+
+                    <i class="bi bi-chat-left-text"></i>
+
+                    Ghi chú đơn hàng
+
+                </h2>
+
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+                        {
+            <p class="mb-0">@Model.GhiChu</p>
+                        }
+                        else
+            {
+                <p class="text-muted mb-0">
+
+                    Không có ghi chú.
+
+                </p>
+            }
+
+        </section>
+
+    </div>
+
+    <!-- COT PHAI -->
+
+    <div>
+
+        <!-- ================= TRANG THAI ================= -->
+
+        <section class="ad-crud-panel">
+
+            <div class="ad-crud-panel-heading">
+
+                <h2>
+
+                    <i class="bi bi-arrow-repeat"></i>
+
+                    Trạng thái đơn hàng
+
+                </h2>
+
+            </div>
+
+            <div class="ad-order-current-status">
+
+                <span class="ad-order-status @QuanLyDonHangViewModel.MauTrangThai(Model.TrangThai)">
+
+                    @QuanLyDonHangViewModel.TenTrangThai(Model.TrangThai)
+
+                </span>
+
+            </div>
+
+            @if (danhSachTrangThai.Any())
+            {
+                <form asp-area="Admin"
+                      asp-controller="DonHang"
+                      asp-action="DoiTrangThai"
+                      method="post"
+                      onsubmit="return confirm('Xác nhận thay đổi trạng thái đơn hàng?');">
+
+                    <input type="hidden"
+                           name="ma"
+                           value="@Model.MaDonHang" />
+
+                    <div class="ad-form-group">
+
+                        <label for="trangThaiMoi">
+
+                            Chuyển trạng thái
+
+                        </label>
+
+                        <select id="trangThaiMoi"
+                                name="trangThaiMoi"
+                                class="form-select ad-form-input"
+                                required>
+
+                            <option value="">
+                                Chọn trạng thái
+                            </option>
+
+                            @foreach (var tt in danhSachTrangThai)
+                            {
+                                <option value="@tt">
+
+                                    @QuanLyDonHangViewModel.TenTrangThai(tt)
+
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn ad-btn-primary w-100">
+
+                        <i class="bi bi-check-lg me-1"></i>
+
+                        Cập nhật trạng thái
+
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-light mb-0">
+
+                    Đơn hàng đã kết thúc xử lý,
+                    không thể thay đổi trạng thái.
+
+                </div>
+            }
+
+        </section>
+
+        <!-- ================= KHACH HANG ================= -->
+
+        <section class="ad-crud-panel mt-4">
+
+            <div class="ad-crud-panel-heading">
+
+                <h2>
+
+                    <i class="bi bi-person"></i>
+
+                    Thông tin khách hàng
+
+                </h2>
+
+            </div>
+
+            <div class="ad-order-info">
+
+                <div>
+
+                    <span>Tài khoản</span>
+
+                    <strong>
+                        @Model.TaiKhoan.HoTen
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Email tài khoản</span>
+
+                    <strong>
+                        @Model.TaiKhoan.Email
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Người nhận</span>
+
+                    <strong>
+                        @Model.TenNguoiNhan
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Số điện thoại</span>
+
+                    <strong>
+                        @Model.SoDienThoai
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Địa chỉ giao hàng</span>
+
+                    <strong>
+                        @Model.DiaChiGiaoHang
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= THANH TOAN ================= -->
+
+        <section class="ad-crud-panel mt-4">
+
+            <div class="ad-crud-panel-heading">
+
+                <h2>
+
+                    <i class="bi bi-wallet2"></i>
+
+                    Thanh toán
+
+                </h2>
+
+            </div>
+
+            <div class="ad-payment-card">
+
+                <i class="bi bi-cash-stack"></i>
+
+                <div>
+
+                    <strong>
+                        @Model.PhuongThucThanhToan
+                    </strong>
+
+                    <small>
+
+                        Thanh toán khi nhận hàng
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>

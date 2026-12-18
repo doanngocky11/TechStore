@@ -1,0 +1,407 @@
+﻿@using System.Globalization
+@model TechStore.Models.SanPham
+
+@{
+    ViewData["Title"] = Model.TenSanPham;
+
+    var giaBan = Model.GiaBan.ToString(
+        "N0",
+        CultureInfo.GetCultureInfo("vi-VN")
+    );
+}
+
+<div class="container py-4">
+
+    <!-- ================= DIEU HUONG ================= -->
+
+    <div class="ts-breadcrumb">
+
+        <a asp-controller="TrangChu"
+           asp-action="Index">
+            Trang chủ
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <a asp-controller="SanPham"
+           asp-action="Index">
+            Linh kiện PC
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>@Model.TenSanPham</span>
+
+    </div>
+
+    <!-- ================= CHI TIET SAN PHAM ================= -->
+
+    <section class="ts-detail-card">
+
+        <!-- HINH ANH -->
+
+        <div class="ts-detail-media">
+
+            <div class="ts-detail-placeholder">
+
+                <i class="bi bi-pc-display"></i>
+
+                <span>
+                    @Model.DanhMuc.Loai
+                </span>
+
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.HinhAnh))
+            {
+                <img src="@Url.Content(Model.HinhAnh)"
+                     alt="@Model.TenSanPham"
+                     onerror="this.remove()" />
+            }
+
+        </div>
+
+        <!-- THONG TIN SAN PHAM -->
+
+        <div class="ts-detail-info">
+
+            <div class="ts-detail-category">
+
+                @Model.ThuongHieu.TenThuongHieu
+
+                ·
+
+                @Model.DanhMuc.TenDanhMuc
+
+            </div>
+
+            <h1 class="ts-detail-name">
+
+                @Model.TenSanPham
+
+            </h1>
+
+            <!-- TRANG THAI SAN PHAM -->
+
+            <div class="ts-detail-status">
+
+                @if (Model.SoLuong > 0)
+                {
+                    <span class="ts-detail-stock">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Còn hàng
+
+                    </span>
+                }
+                else
+                {
+                    <span class="ts-detail-stock het-hang">
+
+                        <i class="bi bi-x-circle-fill"></i>
+
+                        Hết hàng
+
+                    </span>
+                }
+
+                <span class="ts-detail-code">
+
+                    Mã SP: @Model.MaSanPham
+
+                </span>
+
+            </div>
+
+            <!-- GIA BAN -->
+
+            <div class="ts-detail-price">
+
+                @giaBan ₫
+
+            </div>
+
+            <!-- MO TA NGAN -->
+
+            <div class="ts-detail-description">
+
+                @if (!string.IsNullOrWhiteSpace(Model.MoTa))
+                {
+                    <p>@Model.MoTa</p>
+                }
+                else
+                {
+                    <p>
+                        @Model.TenSanPham thuộc danh mục
+                        @Model.DanhMuc.TenDanhMuc,
+                        đến từ thương hiệu
+                        @Model.ThuongHieu.TenThuongHieu.
+                    </p>
+                }
+
+            </div>
+
+            <!-- THONG TIN BO SUNG -->
+
+            <div class="ts-detail-benefits">
+
+                <div>
+
+                    <i class="bi bi-shield-check"></i>
+
+                    Bảo hành @Model.BaoHanh tháng
+
+                </div>
+
+                <div>
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Số lượng tồn kho: @Model.SoLuong
+
+                </div>
+
+                <div>
+
+                    <i class="bi bi-tag"></i>
+
+                    Thương hiệu:
+                    @Model.ThuongHieu.TenThuongHieu
+
+                </div>
+
+            </div>
+
+            <!-- NUT DIEU HUONG -->
+            <!-- ================= THEM VAO GIO HANG ================= -->
+            @if (Model.SoLuong > 0)
+            {
+                @if (User.Identity?.IsAuthenticated == true &&
+                            User.IsInRole("KhachHang"))
+                {
+                    <form asp-controller="GioHang"
+                          asp-action="Them"
+                          method="post"
+                          class="ts-add-cart-form">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="maSanPham"
+                               value="@Model.MaSanPham" />
+
+                        <!-- SO LUONG -->
+
+                        <label for="soLuong"
+                               class="ts-quantity-label">
+
+                            Số lượng
+
+                        </label>
+
+                        <div class="ts-quantity">
+
+                            <button type="button"
+                                    onclick="thayDoiSoLuong(-1)"
+                                    aria-label="Giảm số lượng">
+
+                                <i class="bi bi-dash-lg"></i>
+
+                            </button>
+
+                            <input type="number"
+                                   id="soLuong"
+                                   name="soLuong"
+                                   value="1"
+                                   min="1"
+                                   max="@Model.SoLuong"
+                                   step="1"
+                                   required />
+
+                            <button type="button"
+                                    onclick="thayDoiSoLuong(1)"
+                                    aria-label="Tăng số lượng">
+
+                                <i class="bi bi-plus-lg"></i>
+
+                            </button>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn ts-btn-primary ts-add-cart-btn">
+
+                            <i class="bi bi-cart-plus me-2"></i>
+
+                            Thêm vào giỏ hàng
+
+                        </button>
+
+                    </form>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <div class="ts-add-cart-form">
+
+                        <a asp-controller="TaiKhoan"
+                           asp-action="DangNhap"
+                           asp-route-duongDanTroVe="@Url.Action(
+                                              "ChiTiet",
+                                              "SanPham",
+                                              new { id = Model.MaSanPham })"
+                   class="btn ts-btn-primary ts-add-cart-btn">
+
+                            <i class="bi bi-cart-plus me-2"></i>
+
+                            Đăng nhập để mua hàng
+
+                        </a>
+
+                    </div>
+                        }
+            }
+            else
+            {
+                <div class="ts-add-cart-form">
+
+                    <button type="button"
+                            class="btn ts-btn-outline w-100"
+                            disabled>
+
+                        <i class="bi bi-cart-x me-2"></i>
+
+                        Sản phẩm đã hết hàng
+
+                    </button>
+
+                </div>
+            }
+
+            <!-- ================= TIEP TUC XEM SAN PHAM ================= -->
+
+            <div class="ts-detail-actions">
+
+                <a asp-controller="SanPham"
+                   asp-action="Index"
+                   class="btn ts-btn-outline">
+
+                    <i class="bi bi-arrow-left me-1"></i>
+
+                    Tiếp tục xem linh kiện
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MO TA SAN PHAM ================= -->
+
+    <section class="ts-detail-section">
+
+        <h2>
+
+            <i class="bi bi-info-circle"></i>
+
+            Mô tả sản phẩm
+
+        </h2>
+
+        @if (!string.IsNullOrWhiteSpace(Model.MoTa))
+        {
+            <p>@Model.MoTa</p>
+        }
+        else
+        {
+            <p>
+                @Model.TenSanPham là sản phẩm thuộc nhóm
+                @Model.DanhMuc.TenDanhMuc của thương hiệu
+                @Model.ThuongHieu.TenThuongHieu.
+
+                Sản phẩm có thời gian bảo hành
+                @Model.BaoHanh tháng.
+            </p>
+        }
+
+    </section>
+    <!-- ================= THONG SO KY THUAT ================= -->
+
+    <partial name="_ThongSoKyThuat" model="Model" />
+
+    <!-- ================= SAN PHAM LIEN QUAN ================= -->
+
+    <partial name="_SanPhamLienQuan" model="Model" />
+    <!-- ================= THONG BAO ================= -->
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            @TempData["ThanhCong"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Đóng">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Loi"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+            @TempData["Loi"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Đóng">
+            </button>
+
+        </div>
+    }
+
+</div>
+@section Scripts {
+
+    <script>
+
+        function thayDoiSoLuong(thayDoi) {
+
+            const input = document.getElementById("soLuong");
+
+            if (!input) return;
+
+            const min = parseInt(input.min) || 1;
+
+            const max = parseInt(input.max) || 1;
+
+            let soLuong = parseInt(input.value) || min;
+
+            soLuong += thayDoi;
+
+            if (soLuong < min) {
+                soLuong = min;
+            }
+
+            if (soLuong > max) {
+                soLuong = max;
+            }
+
+            input.value = soLuong;
+
+        }
+
+    </script>
+
+}

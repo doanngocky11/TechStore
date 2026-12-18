@@ -1,0 +1,96 @@
+﻿@using System.Globalization
+@model TechStore.Models.SanPham
+
+<a class="ts-product-card d-block"
+   asp-area=""
+   asp-controller="SanPham"
+   asp-action="ChiTiet"
+   asp-route-id="@Model.MaSanPham">
+
+    <!-- HINH ANH SAN PHAM -->
+
+    <div class="ts-product-image">
+
+        <div class="ts-product-placeholder">
+
+            <span class="ts-component-label">
+
+                @Model.DanhMuc.Loai
+
+            </span>
+
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.HinhAnh))
+        {
+            <img src="@Url.Content(Model.HinhAnh)"
+                 alt="@Model.TenSanPham"
+                 loading="lazy"
+                 onerror="this.remove()" />
+        }
+
+        @if (Model.SoLuong > 0)
+        {
+            <span class="ts-stock-badge">
+
+                Còn hàng
+
+            </span>
+        }
+        else
+        {
+            <span class="ts-stock-badge out-of-stock">
+
+                Hết hàng
+
+            </span>
+        }
+
+    </div>
+
+    <!-- THONG TIN SAN PHAM -->
+
+    <div class="ts-product-body">
+
+        <div class="ts-product-category">
+
+            @Model.ThuongHieu.TenThuongHieu
+
+            ·
+
+            @Model.DanhMuc.Loai
+
+        </div>
+
+        <h3 class="ts-product-name">
+
+            @Model.TenSanPham
+
+        </h3>
+
+        <div class="ts-product-price">
+
+            @Model.GiaBan.ToString(
+            "N0",
+                        CultureInfo.GetCultureInfo("vi-VN")
+                        ) ₫
+
+        </div>
+
+        <div class="ts-product-warranty">
+
+            Bảo hành @Model.BaoHanh tháng
+
+        </div>
+
+        <div class="ts-product-view">
+
+            Xem chi tiết
+
+            <i class="bi bi-arrow-right"></i>
+
+        </div>
+
+    </div>
+
+</a>

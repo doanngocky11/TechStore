@@ -1,0 +1,362 @@
+﻿@using System.Globalization
+@model TechStore.ViewModels.GioHangViewModel
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+
+    var viVN = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<div class="container py-4">
+
+    <!-- ================= DIEU HUONG ================= -->
+
+    <div class="ts-breadcrumb">
+
+        <a asp-controller="TrangChu"
+           asp-action="Index">
+            Trang chủ
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Giỏ hàng</span>
+
+    </div>
+
+    <!-- ================= TIEU DE ================= -->
+
+    <div class="ts-page-heading">
+
+        <h1>
+
+            <i class="bi bi-cart3 me-2"></i>
+
+            Giỏ hàng của bạn
+
+        </h1>
+
+        <p>
+            Bạn đang có @Model.TongSoLuong sản phẩm
+            trong giỏ hàng.
+        </p>
+
+    </div>
+
+    <!-- ================= THONG BAO ================= -->
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ThanhCong"]
+        </div>
+    }
+
+    @if (TempData["Loi"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Loi"]
+        </div>
+    }
+
+    <!-- ================= GIO HANG TRONG ================= -->
+    @if (Model.DanhSach.Count == 0)
+    {
+        <div class="ts-cart-empty">
+
+            <div class="ts-cart-empty-icon">
+
+                <i class="bi bi-cart-x"></i>
+
+            </div>
+
+            <h2>Giỏ hàng đang trống</h2>
+
+            <p>
+                Hãy khám phá các linh kiện và lựa chọn
+                sản phẩm phù hợp với nhu cầu của bạn.
+            </p>
+
+            <a asp-controller="SanPham"
+               asp-action="Index"
+               class="btn ts-btn-primary">
+
+                <i class="bi bi-bag me-2"></i>
+
+                Khám phá linh kiện
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            <!-- ================= DANH SACH SAN PHAM ================= -->
+
+            <div class="col-lg-8">
+
+                <div class="ts-cart-panel">
+
+                    <h2 class="ts-cart-heading">
+
+                        Sản phẩm trong giỏ hàng
+
+                    </h2>
+
+                    @foreach (var item in Model.DanhSach)
+                    {
+                        <div class="ts-cart-item">
+
+                            <!-- HINH ANH -->
+
+                            <a asp-controller="SanPham"
+                               asp-action="ChiTiet"
+                               asp-route-id="@item.MaSanPham"
+                               class="ts-cart-image">
+
+                                <i class="bi bi-pc-display"></i>
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                                        item.SanPham.HinhAnh))
+                                {
+                                    <img src="@Url.Content(item.SanPham.HinhAnh)"
+                                         alt="@item.SanPham.TenSanPham"
+                                         onerror="this.remove()" />
+                                }
+
+                            </a>
+
+                            <!-- THONG TIN -->
+
+                            <div class="ts-cart-info">
+
+                                <div class="ts-cart-category">
+
+                                    @item.SanPham.ThuongHieu.TenThuongHieu
+
+                                    ·
+
+                                    @item.SanPham.DanhMuc.Loai
+
+                                </div>
+
+                                <a asp-controller="SanPham"
+                                   asp-action="ChiTiet"
+                                   asp-route-id="@item.MaSanPham"
+                                   class="ts-cart-name">
+
+                                    @item.SanPham.TenSanPham
+
+                                </a>
+
+                                <div class="ts-cart-unit-price">
+
+                                    @item.SanPham.GiaBan.ToString("N0", viVN) ₫
+
+                                </div>
+
+                                <div class="ts-cart-warranty">
+
+                                    Bảo hành @item.SanPham.BaoHanh tháng
+
+                                </div>
+
+                                @if (!item.SanPham.HoatDong)
+                                {
+                                    <span class="ts-cart-warning">
+                                        Sản phẩm đã ngừng kinh doanh
+                                    </span>
+                                }
+                                else if (item.SanPham.SoLuong < item.SoLuong)
+                                {
+                                    <span class="ts-cart-warning">
+                                        Không đủ số lượng tồn kho
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="ts-cart-stock">
+                                        <i class="bi bi-check-circle"></i>
+                                        Còn hàng
+                                    </span>
+                                }
+
+                        </div>
+
+                        <!-- SO LUONG -->
+                            <!-- ================= SO LUONG ================= -->
+
+                            <div class="ts-cart-quantity">
+
+                                <span>Số lượng</span>
+
+                                <form asp-controller="GioHang"
+                                      asp-action="CapNhat"
+                                      method="post"
+                                      asp-antiforgery="true"
+                                      class="ts-cart-quantity-control">
+
+                                    <input type="hidden"
+                                           name="maChiTietGioHang"
+                                           value="@item.MaChiTietGioHang" />
+
+                                    <!-- GIAM SO LUONG -->
+
+                                    <button type="submit"
+                                            name="thayDoi"
+                                            value="-1"
+                                            disabled="@(item.SoLuong <= 1)"
+                                            aria-label="Giảm số lượng">
+
+                                        <i class="bi bi-dash"></i>
+
+                                    </button>
+
+                                    <!-- SO LUONG HIEN TAI -->
+
+                                    <span class="ts-cart-quantity-value">
+
+                                        @item.SoLuong
+
+                                    </span>
+
+                                    <!-- TANG SO LUONG -->
+
+                                    <button type="submit"
+                                            name="thayDoi"
+                                            value="1"
+                                            disabled="@(item.SoLuong >= item.SanPham.SoLuong
+                                                                        || !item.SanPham.HoatDong)"
+                                                                                                  aria-label="Tăng số lượng">
+
+                                        <i class="bi bi-plus"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+                            <!-- ================= THANH TIEN VA XOA ================= -->
+
+                            <div class="ts-cart-total">
+
+                                <span>Thành tiền</span>
+
+                                <strong>
+
+                                    @((item.SoLuong * item.SanPham.GiaBan)
+                                                                .ToString("N0", viVN)) ₫
+
+                        </strong>
+
+                                <!-- XOA SAN PHAM -->
+
+                                <form asp-controller="GioHang"
+                                      asp-action="Xoa"
+                                      method="post"
+                                      asp-antiforgery="true"
+                                      onsubmit="return confirm('Bạn có muốn xóa sản phẩm này khỏi giỏ hàng không?');">
+
+                                    <input type="hidden"
+                                           name="maChiTietGioHang"
+                                           value="@item.MaChiTietGioHang" />
+
+                                    <button type="submit"
+                                            class="ts-cart-remove">
+
+                                        <i class="bi bi-trash3"></i>
+
+                                        Xóa sản phẩm
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                                }
+
+                </div>
+
+                <a asp-controller="SanPham"
+                   asp-action="Index"
+                   class="btn ts-btn-outline mt-4">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+
+                    Tiếp tục mua sắm
+
+                </a>
+
+            </div>
+
+            <!-- ================= TONG TIEN ================= -->
+
+            <div class="col-lg-4">
+
+                <div class="ts-cart-summary">
+
+                    <h2 class="ts-cart-heading">
+
+                        Tóm tắt đơn hàng
+
+                    </h2>
+
+                    <div class="ts-summary-row">
+
+                        <span>Số loại sản phẩm</span>
+
+                        <strong>@Model.SoLoaiSanPham</strong>
+
+                    </div>
+
+                    <div class="ts-summary-row">
+
+                        <span>Tổng số lượng</span>
+
+                        <strong>@Model.TongSoLuong</strong>
+
+                    </div>
+
+                    <div class="ts-summary-row">
+
+                        <span>Phí vận chuyển</span>
+
+                        <span>Chưa xác định</span>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="ts-summary-row">
+
+                        <strong>Tạm tính</strong>
+
+                        <strong class="ts-cart-grand-total">
+
+                            @Model.TongTien.ToString("N0", viVN) ₫
+
+                        </strong>
+
+                    </div>
+
+                    <a asp-controller="DonHang"
+                       asp-action="DatHang"
+                       class="btn ts-btn-primary w-100 mt-3">
+
+                        <i class="bi bi-bag-check me-2"></i>
+
+                        Tiến hành đặt hàng
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

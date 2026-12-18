@@ -1,0 +1,202 @@
+﻿@using System.Globalization
+@model List<TechStore.Models.DonHang>
+
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+
+    var viVN = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<div class="container py-4">
+
+    <div class="ts-breadcrumb">
+
+        <a asp-controller="TrangChu"
+           asp-action="Index">
+
+            Trang chủ
+
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        Đơn hàng của tôi
+
+    </div>
+
+    <div class="ts-page-heading">
+
+        <h1>
+
+            <i class="bi bi-clock-history me-2"></i>
+
+            Đơn hàng của tôi
+
+        </h1>
+
+        <p>
+            Theo dõi lịch sử và trạng thái đơn hàng.
+        </p>
+
+    </div>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ThanhCong"]
+        </div>
+    }
+
+    @if (TempData["Loi"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Loi"]
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="ts-cart-empty">
+
+            <div class="ts-cart-empty-icon">
+                <i class="bi bi-receipt"></i>
+            </div>
+
+            <h2>Bạn chưa có đơn hàng</h2>
+
+            <p>
+                Khám phá các sản phẩm tại TechStore.
+            </p>
+
+            <a asp-controller="SanPham"
+               asp-action="Index"
+               class="btn ts-btn-primary">
+
+                Mua sắm ngay
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            var trangThai = item.TrangThai.ToString() switch
+            {
+                "ChoXacNhan" => "Chờ xác nhận",
+                "DaXacNhan" => "Đã xác nhận",
+                "DangGiao" => "Đang giao",
+                "HoanThanh" => "Hoàn thành",
+                "DaHuy" => "Đã hủy",
+                _ => item.TrangThai.ToString()
+            };
+
+            <div class="ts-order-card">
+
+                <!-- TIEU DE DON HANG -->
+
+                <div class="ts-order-header">
+
+                    <div>
+
+                        <strong class="ts-order-code">
+
+                            #DH@(item.MaDonHang.ToString("D6"))
+
+                        </strong>
+
+                        <div class="ts-order-date">
+
+                            @item.NgayDat.ToString("dd/MM/yyyy HH:mm")
+
+                        </div>
+
+                    </div>
+
+                    <span class="ts-order-status @item.TrangThai">
+
+                        @trangThai
+
+                    </span>
+
+                </div>
+
+                <!-- THONG TIN DON HANG -->
+
+                <div class="ts-order-body">
+
+                    <div>
+
+                        <span>
+                            Người nhận
+                        </span>
+
+                        <strong>
+                            @item.TenNguoiNhan
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Số lượng sản phẩm
+                        </span>
+
+                        <strong>
+
+                            @item.ChiTietDonHang.Sum(ct => ct.SoLuong)
+
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Thanh toán
+                        </span>
+
+                        <strong>
+                            @item.PhuongThucThanhToan
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- TONG TIEN -->
+
+                <div class="ts-order-footer">
+
+                    <div>
+
+                        <small>Tổng tiền</small>
+
+                        <div class="ts-order-price">
+
+                            @item.TongTien.ToString("N0", viVN) ₫
+
+                        </div>
+
+                    </div>
+
+                    <a asp-controller="DonHang"
+                       asp-action="ChiTiet"
+                       asp-route-id="@item.MaDonHang"
+                       class="btn ts-btn-outline">
+
+                        Xem chi tiết
+
+                        <i class="bi bi-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+        }
+    }
+
+</div>

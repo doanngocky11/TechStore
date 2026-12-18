@@ -1,0 +1,371 @@
+﻿@using System.Globalization
+@model TechStore.ViewModels.QuanLyKhachHangViewModel
+
+@{
+    ViewData["Title"] = "Quản lý khách hàng";
+
+    var vanHoa = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<!-- ================= TIEU DE ================= -->
+
+<div class="ad-crud-heading">
+
+    <div>
+
+        <h1>Quản lý khách hàng</h1>
+
+        <p>
+            Theo dõi tài khoản và hoạt động
+            mua hàng của khách hàng.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================= THONG BAO ================= -->
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+
+        @TempData["ThanhCong"]
+
+    </div>
+}
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">
+
+        @TempData["Loi"]
+
+    </div>
+}
+
+<!-- ================= THONG KE ================= -->
+
+<div class="ad-crud-stats">
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon tim">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div>
+
+            <span>Khách hàng tìm thấy</span>
+
+            <strong>
+                @Model.DanhSachKhachHang.Count
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon xanh">
+            <i class="bi bi-person-check"></i>
+        </div>
+
+        <div>
+
+            <span>Đang hoạt động</span>
+
+            <strong>
+                @Model.DanhSachKhachHang.Count(x => x.HoatDong)
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="ad-crud-stat">
+
+        <div class="ad-crud-stat-icon hong">
+            <i class="bi bi-person-lock"></i>
+        </div>
+
+        <div>
+
+            <span>Đã khóa</span>
+
+            <strong>
+                @Model.DanhSachKhachHang.Count(x => !x.HoatDong)
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+<section class="ad-crud-panel">
+
+    <!-- ================= BO LOC ================= -->
+
+    <form asp-area="Admin"
+          asp-controller="KhachHang"
+          asp-action="Index"
+          method="get"
+          class="ad-customer-filter">
+
+        <div class="ad-search-input">
+
+            <i class="bi bi-search"></i>
+
+            <input type="text"
+                   name="tuKhoa"
+                   value="@Model.TuKhoa"
+                   placeholder="Tìm tên, email, số điện thoại..." />
+
+        </div>
+
+        <select name="hoatDong"
+                class="form-select ad-form-input">
+
+            <option value="">
+                Tất cả trạng thái
+            </option>
+
+            <option value="true"
+                    selected="@(Model.HoatDong == true)">
+
+                Hoạt động
+
+            </option>
+
+            <option value="false"
+                    selected="@(Model.HoatDong == false)">
+
+                Đã khóa
+
+            </option>
+
+        </select>
+
+        <button type="submit"
+                class="btn ad-btn-primary">
+
+            <i class="bi bi-search me-1"></i>
+
+            Tìm kiếm
+
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="KhachHang"
+           asp-action="Index"
+           class="btn ad-btn-outline">
+
+            <i class="bi bi-arrow-clockwise"></i>
+
+        </a>
+
+    </form>
+
+    <!-- ================= DANH SACH ================= -->
+
+    <div class="table-responsive">
+
+        <table class="table ad-crud-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Mã</th>
+
+                    <th>Khách hàng</th>
+
+                    <th>Số điện thoại</th>
+
+                    <th>Ngày đăng ký</th>
+
+                    <th>Đơn hàng</th>
+
+                    <th>Tổng chi tiêu</th>
+
+                    <th>Trạng thái</th>
+
+                    <th>Thao tác</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.DanhSachKhachHang)
+                {
+                    <tr>
+
+                        <td>
+                            #@item.MaTaiKhoan
+                        </td>
+
+                        <td>
+
+                            <div class="ad-customer-name">
+
+                                <div class="ad-customer-avatar">
+
+                                    @(string.IsNullOrWhiteSpace(item.HoTen)
+                                                                    ? "?"
+                                                                    : item.HoTen.Substring(0, 1).ToUpper())
+
+                            </div>
+
+                                <div>
+
+                                    <strong>@item.HoTen</strong>
+
+                                    <small>@item.Email</small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            @(item.SoDienThoai ?? "Chưa cập nhật")
+
+                        </td>
+
+                        <td>
+
+                            @item.NgayTao.ToString("dd/MM/yyyy")
+
+                        </td>
+
+                        <td>
+
+                            <span class="ad-type-badge">
+
+                                @item.TongDonHang đơn
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <strong class="ad-product-price">
+
+                                @item.TongChiTieu.ToString("N0", vanHoa) ₫
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                        @if (item.HoatDong)
+                            {
+                                <span class="ad-status active">
+
+                                    Hoạt động
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="ad-status inactive">
+
+                                    Đã khóa
+
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <div class="ad-table-actions">
+
+                                <a asp-area="Admin"
+                                   asp-controller="KhachHang"
+                                   asp-action="ChiTiet"
+                                   asp-route-ma="@item.MaTaiKhoan"
+                                   class="ad-action view"
+                                   title="Xem chi tiết">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </a>
+
+                                <form asp-area="Admin"
+                                      asp-controller="KhachHang"
+                                      asp-action="DoiTrangThai"
+                                      method="post"
+                                      onsubmit="return confirm('Xác nhận thay đổi trạng thái tài khoản?');">
+
+                                    <input type="hidden"
+                                           name="ma"
+                                           value="@item.MaTaiKhoan" />
+
+                                    <input type="hidden"
+                                           name="hoatDong"
+                                           value="@((!item.HoatDong).ToString().ToLower())" />
+
+                                    <button type="submit"
+                                            class="ad-action @(item.HoatDong
+                                                                                            ? "disable"
+                                                                                            : "enable")"
+                                        title="@(item.HoatDong
+                                                                                        ? "Khóa tài khoản"
+                                                                                        : "Mở khóa tài khoản")">
+
+                                    <i class="bi @(item.HoatDong
+                                                                                   ? "bi-lock"
+                                                                                   : "bi-unlock")"></i>
+
+                                </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                                }
+
+                @if (!Model.DanhSachKhachHang.Any())
+                {
+                    <tr>
+
+                        <td colspan="8"
+                            class="text-center py-5">
+
+                            <i class="bi bi-inbox fs-2"></i>
+
+                            <p class="mt-2 mb-0">
+
+                                Không tìm thấy khách hàng.
+
+                            </p>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="ad-table-footer">
+
+        Hiển thị @Model.DanhSachKhachHang.Count khách hàng.
+
+    </div>
+
+</section>

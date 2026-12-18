@@ -1,0 +1,721 @@
+﻿@model TechStore.ViewModels.BieuMauSanPhamViewModel
+
+@{
+    ViewData["Title"] = Model.DangChinhSua
+        ? "Chỉnh sửa sản phẩm"
+        : "Thêm sản phẩm";
+}
+
+<div class="ad-crud-heading">
+
+    <div>
+
+        <h1>@ViewData["Title"]</h1>
+
+        <p>
+            Cập nhật thông tin và thông số
+            kỹ thuật của linh kiện.
+        </p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="SanPham"
+       asp-action="Index"
+       class="btn ad-btn-outline">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Quay lại
+
+    </a>
+
+</div>
+
+<form asp-area="Admin"
+      asp-controller="SanPham"
+      asp-action="Luu"
+      method="post">
+
+    <input type="hidden" asp-for="MaSanPham" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3">
+    </div>
+
+    <div class="ad-product-form-grid">
+
+        <!-- ================= THONG TIN CHUNG ================= -->
+
+        <section class="ad-crud-panel">
+
+            <div class="ad-crud-panel-heading">
+
+                <h2>
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Thông tin sản phẩm
+
+                </h2>
+
+            </div>
+
+            <div class="ad-form-group">
+
+                <label asp-for="TenSanPham">
+                    Tên sản phẩm *
+                </label>
+
+                <input asp-for="TenSanPham"
+                       class="form-control ad-form-input"
+                       placeholder="Nhập tên sản phẩm..." />
+
+                <span asp-validation-for="TenSanPham"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 ad-form-group">
+
+                    <label asp-for="MaDanhMuc">
+                        Danh mục *
+                    </label>
+
+                    <select asp-for="MaDanhMuc"
+                            id="chondanhmuc"
+                            class="form-select ad-form-input">
+
+                        <option value="0">
+                            Chọn danh mục
+                        </option>
+
+                        @foreach (var item in Model.DanhSachDanhMuc)
+                        {
+                            <option value="@item.MaDanhMuc"
+                                    data-loai="@item.Loai">
+
+                                @item.TenDanhMuc
+
+                                @(item.HoatDong
+                                                            ? ""
+                                                            : " (Ngừng hoạt động)")
+
+                        </option>
+                                                }
+
+                    </select>
+
+                    <span asp-validation-for="MaDanhMuc"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <div class="col-md-6 ad-form-group">
+
+                    <label asp-for="MaThuongHieu">
+                        Thương hiệu *
+                    </label>
+
+                    <select asp-for="MaThuongHieu"
+                            class="form-select ad-form-input">
+
+                        <option value="0">
+                            Chọn thương hiệu
+                        </option>
+
+                        @foreach (var item in Model.DanhSachThuongHieu)
+                        {
+                            <option value="@item.MaThuongHieu">
+
+                                @item.TenThuongHieu
+
+                                @(item.HoatDong
+                                                            ? ""
+                                                            : " (Ngừng hoạt động)")
+
+                        </option>
+                                                }
+
+                    </select>
+
+                    <span asp-validation-for="MaThuongHieu"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <div class="col-md-4 ad-form-group">
+
+                    <label asp-for="GiaBan">
+                        Giá bán (VNĐ) *
+                    </label>
+
+                    <input asp-for="GiaBan"
+                           type="number"
+                           min="1"
+                           step="1"
+                           class="form-control ad-form-input" />
+
+                    <span asp-validation-for="GiaBan"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <div class="col-md-4 ad-form-group">
+
+                    <label asp-for="SoLuong">
+                        Tồn kho
+                    </label>
+
+                    <input asp-for="SoLuong"
+                           type="number"
+                           min="0"
+                           class="form-control ad-form-input" />
+
+                    <span asp-validation-for="SoLuong"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <div class="col-md-4 ad-form-group">
+
+                    <label asp-for="BaoHanh">
+                        Bảo hành (tháng)
+                    </label>
+
+                    <input asp-for="BaoHanh"
+                           type="number"
+                           min="0"
+                           class="form-control ad-form-input" />
+
+                    <span asp-validation-for="BaoHanh"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="ad-form-group">
+
+                <label asp-for="MoTa">
+                    Mô tả sản phẩm
+                </label>
+
+                <textarea asp-for="MoTa"
+                          rows="6"
+                          class="form-control ad-form-input"
+                          placeholder="Nhập mô tả sản phẩm...">
+                </textarea>
+
+            </div>
+
+        </section>
+
+        <!-- ================= HINH ANH ================= -->
+
+        <section class="ad-crud-panel">
+
+            <div class="ad-crud-panel-heading">
+
+                <h2>
+
+                    <i class="bi bi-image"></i>
+
+                    Hình ảnh sản phẩm
+
+                </h2>
+
+            </div>
+
+            <div class="ad-image-preview">
+
+                <div id="anhMacDinh">
+
+                    <i class="bi bi-image"></i>
+
+                    <span>Chưa có hình ảnh</span>
+
+                </div>
+
+                <img id="anhXemTruoc"
+                     alt="Hình ảnh sản phẩm"
+                     style="display:none;" />
+
+            </div>
+
+            <div class="ad-form-group mt-3">
+
+                <label asp-for="HinhAnh">
+                    Đường dẫn hình ảnh
+                </label>
+
+                <input asp-for="HinhAnh"
+                       id="urlHinhAnh"
+                       class="form-control ad-form-input"
+                       placeholder="https://..." />
+
+                <span asp-validation-for="HinhAnh"
+                      class="text-danger small">
+                </span>
+
+                <small class="text-muted">
+                    Hình ảnh từ URL hoặc thư mục images.
+                </small>
+
+            </div>
+
+            <button type="button"
+                    id="btnXemAnh"
+                    class="btn ad-btn-outline w-100">
+
+                <i class="bi bi-eye me-1"></i>
+
+                Xem trước hình ảnh
+
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- ================= THONG SO KY THUAT ================= -->
+
+    <section class="ad-crud-panel mt-4">
+
+        <div class="ad-crud-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-cpu"></i>
+
+                Thông số kỹ thuật
+
+                <span id="nhanLoai"
+                      class="ad-type-badge ms-2">
+                </span>
+
+            </h2>
+
+        </div>
+
+        <div class="ad-spec-note">
+
+            <i class="bi bi-info-circle"></i>
+
+            Thông số kỹ thuật được sử dụng để kiểm tra
+            tương thích và gợi ý cấu hình Build PC.
+            Chỉ nhập dữ liệu đã xác định chính xác.
+
+        </div>
+
+        <div class="row mt-4">
+
+            <!-- SOCKET -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="CPU Mainboard">
+
+                <label asp-for="Socket">
+                    Socket
+                </label>
+
+                <input asp-for="Socket"
+                       class="form-control ad-form-input"
+                       placeholder="AM4, AM5, LGA1700..." />
+
+                <span asp-validation-for="Socket"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- LOAI RAM -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="Mainboard RAM">
+
+                <label asp-for="LoaiRAM">
+                    Loại RAM
+                </label>
+
+                <input asp-for="LoaiRAM"
+                       class="form-control ad-form-input"
+                       placeholder="DDR4, DDR5..." />
+
+                <span asp-validation-for="LoaiRAM"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- KICH THUOC MAINBOARD -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="Mainboard">
+
+                <label asp-for="KichThuocMainboard">
+                    Kích thước Mainboard
+                </label>
+
+                <input asp-for="KichThuocMainboard"
+                       class="form-control ad-form-input"
+                       placeholder="ATX, mATX, Mini-ITX..." />
+
+                <span asp-validation-for="KichThuocMainboard"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- CHUAN KET NOI SSD -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="Mainboard SSD">
+
+                <label asp-for="ChuanKetNoiSSD">
+                    Chuẩn kết nối SSD
+                </label>
+
+                <input asp-for="ChuanKetNoiSSD"
+                       class="form-control ad-form-input"
+                       placeholder="SATA, NVMe..." />
+
+                <span asp-validation-for="ChuanKetNoiSSD"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- DUNG LUONG -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="GPU RAM SSD">
+
+                <label asp-for="DungLuongGB">
+                    Dung lượng (GB)
+                </label>
+
+                <input asp-for="DungLuongGB"
+                       type="number"
+                       min="1"
+                       class="form-control ad-form-input"
+                       placeholder="16, 32, 1000..." />
+
+                <span asp-validation-for="DungLuongGB"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- DIEN NANG -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="CPU GPU">
+
+                <label asp-for="DienNangTieuThu">
+                    Điện năng tiêu thụ (W)
+                </label>
+
+                <input asp-for="DienNangTieuThu"
+                       type="number"
+                       min="0"
+                       class="form-control ad-form-input" />
+
+                <span asp-validation-for="DienNangTieuThu"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- CONG SUAT NGUON -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="PSU">
+
+                <label asp-for="CongSuatNguon">
+                    Công suất nguồn (W)
+                </label>
+
+                <input asp-for="CongSuatNguon"
+                       type="number"
+                       min="1"
+                       class="form-control ad-form-input"
+                       placeholder="650, 750, 850..." />
+
+                <span asp-validation-for="CongSuatNguon"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- CHIEU DAI GPU -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="GPU">
+
+                <label asp-for="ChieuDaiGPU">
+                    Chiều dài GPU (mm)
+                </label>
+
+                <input asp-for="ChieuDaiGPU"
+                       type="number"
+                       min="1"
+                       class="form-control ad-form-input" />
+
+                <span asp-validation-for="ChieuDaiGPU"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- CHIEU DAI GPU TOI DA -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="Case">
+
+                <label asp-for="ChieuDaiGPUToiDa">
+                    GPU tối đa (mm)
+                </label>
+
+                <input asp-for="ChieuDaiGPUToiDa"
+                       type="number"
+                       min="1"
+                       class="form-control ad-form-input" />
+
+                <span asp-validation-for="ChieuDaiGPUToiDa"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- MAINBOARD HO TRO -->
+
+            <div class="col-md-6 ad-form-group"
+                 data-spec="Case">
+
+                <label asp-for="KichThuocMainboardHoTro">
+                    Mainboard hỗ trợ
+                </label>
+
+                <input asp-for="KichThuocMainboardHoTro"
+                       class="form-control ad-form-input"
+                       placeholder="ATX,mATX,Mini-ITX" />
+
+                <span asp-validation-for="KichThuocMainboardHoTro"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- SOCKET HO TRO -->
+
+            <div class="col-md-6 ad-form-group"
+                 data-spec="TanNhiet">
+
+                <label asp-for="SocketHoTro">
+                    Socket hỗ trợ
+                </label>
+
+                <input asp-for="SocketHoTro"
+                       class="form-control ad-form-input"
+                       placeholder="AM4,AM5,LGA1700" />
+
+                <span asp-validation-for="SocketHoTro"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <!-- DO HOA TICH HOP -->
+
+            <div class="col-md-4 ad-form-group"
+                 data-spec="CPU">
+
+                <label asp-for="CoDoHoaTichHop">
+                    Đồ họa tích hợp
+                </label>
+
+                <select asp-for="CoDoHoaTichHop"
+                        class="form-select ad-form-input">
+
+                    <option value="">
+                        Chưa xác định
+                    </option>
+
+                    <option value="true">
+                        Có
+                    </option>
+
+                    <option value="false">
+                        Không
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- THONG SO KHAC -->
+
+            <div class="col-12 ad-form-group">
+
+                <label asp-for="ThongSoKhac">
+                    Thông số khác
+                </label>
+
+                <textarea asp-for="ThongSoKhac"
+                          rows="4"
+                          class="form-control ad-form-input"
+                          placeholder="Các thông số bổ sung...">
+                </textarea>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= NUT LUU ================= -->
+
+    <div class="ad-product-form-actions">
+
+        <a asp-area="Admin"
+           asp-controller="SanPham"
+           asp-action="Index"
+           class="btn ad-btn-outline">
+
+            Hủy bỏ
+
+        </a>
+
+        <button type="submit"
+                class="btn ad-btn-primary">
+
+            <i class="bi bi-check-lg me-1"></i>
+
+            @(Model.DangChinhSua
+                        ? "Lưu thay đổi"
+                        : "Thêm sản phẩm")
+
+        </button>
+
+    </div>
+
+</form>
+@section Scripts {
+
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+
+    <script>
+
+        // ================= HIEN THI THONG SO =================
+
+        const danhMuc = document.getElementById("chondanhmuc");
+
+        const nhanLoai = document.getElementById("nhanLoai");
+
+        function hienThiThongSo() {
+
+            const option =
+                danhMuc.options[danhMuc.selectedIndex];
+
+            const loai = option?.dataset.loai || "";
+
+            nhanLoai.textContent =
+                loai || "Chưa chọn linh kiện";
+
+            document.querySelectorAll("[data-spec]")
+                .forEach(function (item) {
+
+                    const danhSachLoai =
+                        item.dataset.spec.split(" ");
+
+                    const coLoi =
+                        item.querySelector(
+                            ".field-validation-error"
+                        );
+
+                    item.classList.toggle(
+                        "d-none",
+                        !danhSachLoai.includes(loai)
+                        && !coLoi
+                    );
+
+                });
+        }
+
+        danhMuc.addEventListener(
+            "change",
+            hienThiThongSo
+        );
+
+        hienThiThongSo();
+
+
+        // ================= XEM TRUOC HINH ANH =================
+
+        const urlHinhAnh =
+            document.getElementById("urlHinhAnh");
+
+        const anhXemTruoc =
+            document.getElementById("anhXemTruoc");
+
+        const anhMacDinh =
+            document.getElementById("anhMacDinh");
+
+        function xemHinhAnh() {
+
+            let url = urlHinhAnh.value.trim();
+
+            if (!url) {
+
+                anhXemTruoc.removeAttribute("src");
+
+                anhXemTruoc.style.display = "none";
+
+                anhMacDinh.style.display = "flex";
+
+                return;
+            }
+
+            if (url.startsWith("~/")) {
+
+                url = url.substring(1);
+            }
+
+            const hopLe =
+                url.startsWith("https://") ||
+                url.startsWith("http://") ||
+                url.startsWith("/images/");
+
+            if (!hopLe) {
+
+                anhXemTruoc.removeAttribute("src");
+
+                anhXemTruoc.style.display = "none";
+
+                anhMacDinh.style.display = "flex";
+
+                return;
+            }
+
+            anhXemTruoc.src = url;
+        }
+
+        anhXemTruoc.onload = function () {
+
+            anhXemTruoc.style.display = "block";
+
+            anhMacDinh.style.display = "none";
+        };
+
+        anhXemTruoc.onerror = function () {
+
+            anhXemTruoc.style.display = "none";
+
+            anhMacDinh.style.display = "flex";
+        };
+
+        document.getElementById("btnXemAnh")
+            .addEventListener("click", xemHinhAnh);
+
+        xemHinhAnh();
+
+    </script>
+}

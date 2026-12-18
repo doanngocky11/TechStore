@@ -1,0 +1,355 @@
+﻿@using System.Globalization
+@model TechStore.Models.DonHang
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+
+    var viVN = CultureInfo.GetCultureInfo("vi-VN");
+
+    var trangThai = Model.TrangThai.ToString();
+
+    var tenTrangThai = trangThai switch
+    {
+        "ChoXacNhan" => "Chờ xác nhận",
+        "DaXacNhan" => "Đã xác nhận",
+        "DangGiao" => "Đang giao",
+        "HoanThanh" => "Hoàn thành",
+        "DaHuy" => "Đã hủy",
+        _ => trangThai
+    };
+
+    var buocHienTai = trangThai switch
+    {
+        "ChoXacNhan" => 0,
+        "DaXacNhan" => 1,
+        "DangGiao" => 2,
+        "HoanThanh" => 3,
+        _ => -1
+    };
+
+    string[] cacBuoc =
+    {
+        "Chờ xác nhận",
+        "Đã xác nhận",
+        "Đang giao",
+        "Hoàn thành"
+    };
+
+    string[] cacIcon =
+    {
+        "bi-receipt",
+        "bi-check-circle",
+        "bi-truck",
+        "bi-box-seam"
+    };
+}
+
+<div class="container py-4">
+
+    <div class="ts-breadcrumb">
+
+        <a asp-controller="TrangChu"
+           asp-action="Index">
+            Trang chủ
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <a asp-controller="DonHang"
+           asp-action="Index">
+            Đơn hàng
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>
+            #DH@(Model.MaDonHang.ToString("D6"))
+        </span>
+
+    </div>
+
+    <!-- THONG BAO -->
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            @TempData["ThanhCong"]
+
+        </div>
+    }
+
+    @if (TempData["Loi"] != null)
+    {
+        <div class="alert alert-danger">
+
+            @TempData["Loi"]
+
+        </div>
+    }
+
+    <!-- TIEU DE -->
+
+    <div class="ts-checkout-panel">
+
+        <div class="ts-order-header">
+
+            <div>
+
+                <h1 class="ts-order-detail-title">
+
+                    Đơn hàng #DH@(Model.MaDonHang.ToString("D6"))
+
+                </h1>
+
+                <p class="ts-order-date">
+
+                    Ngày đặt:
+                    @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
+
+                </p>
+
+            </div>
+
+            <span class="ts-order-status @trangThai">
+
+                @tenTrangThai
+
+            </span>
+
+        </div>
+
+        <!-- TIEN TRINH DON HANG -->
+        @if (trangThai == "DaHuy")
+        {
+            <div class="alert alert-danger mt-4 mb-0">
+
+                <i class="bi bi-x-circle me-2"></i>
+
+                Đơn hàng này đã được hủy.
+
+            </div>
+        }
+        else
+        {
+            <div class="ts-order-progress">
+
+                @for (int i = 0; i < cacBuoc.Length; i++)
+                {
+                    <div class="ts-order-step @(i <= buocHienTai ? "active" : "")">
+
+                        <div class="ts-step-icon">
+
+                            <i class="bi @cacIcon[i]"></i>
+
+                        </div>
+
+                        <span>@cacBuoc[i]</span>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+    <!-- NOI DUNG CHI TIET -->
+
+    <div class="row g-4 mt-2">
+
+        <!-- DANH SACH SAN PHAM -->
+
+        <div class="col-lg-7">
+
+            <div class="ts-checkout-panel">
+
+                <h2 class="ts-checkout-heading">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Sản phẩm đã đặt
+
+                </h2>
+
+                @foreach (var item in Model.ChiTietDonHang)
+                {
+                    <div class="ts-checkout-item">
+
+                        <div class="ts-checkout-image">
+
+                            <i class="bi bi-box-seam"></i>
+
+                            @if (item.SanPham != null &&
+                                                    !string.IsNullOrWhiteSpace(
+                                                    item.SanPham.HinhAnh))
+                            {
+                                <img src="@Url.Content(item.SanPham.HinhAnh)"
+                                     alt="@item.TenSanPham"
+                                     onerror="this.remove()" />
+                            }
+
+                    </div>
+
+                    <div class="ts-checkout-product">
+
+                        <strong>
+                            @item.TenSanPham
+                        </strong>
+
+                        <span>
+                            Đơn giá:
+                            @item.DonGia.ToString("N0", viVN) ₫
+                        </span>
+
+                        <span>
+                            Số lượng: @item.SoLuong
+                        </span>
+
+                        <div class="ts-checkout-price">
+
+                            @((item.DonGia * item.SoLuong)
+                                                        .ToString("N0", viVN)) ₫
+
+                        </div>
+
+                        </div>
+
+                    </div>
+                                }
+
+            </div>
+
+        </div>
+
+        <!-- THONG TIN NHAN HANG -->
+
+        <div class="col-lg-5">
+
+            <div class="ts-checkout-panel">
+
+                <h2 class="ts-checkout-heading">
+
+                    <i class="bi bi-geo-alt"></i>
+
+                    Thông tin nhận hàng
+
+                </h2>
+
+                <div class="ts-order-info">
+
+                    <div>
+
+                        <span>Người nhận</span>
+
+                        <strong>@Model.TenNguoiNhan</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Số điện thoại</span>
+
+                        <strong>@Model.SoDienThoai</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Địa chỉ</span>
+
+                        <strong>@Model.DiaChiGiaoHang</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Ghi chú</span>
+
+                        <strong>
+                            @(Model.GhiChu ?? "Không có")
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Thanh toán</span>
+
+                        <strong>
+
+                            @Model.PhuongThucThanhToan
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="ts-summary-row">
+
+                    <strong>Tổng giá trị đơn hàng</strong>
+
+                    <strong class="ts-cart-grand-total">
+
+                        @Model.TongTien.ToString("N0", viVN) ₫
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NUT DIEU HUONG VA HUY DON -->
+
+    <div class="ts-order-actions">
+
+        <a asp-controller="DonHang"
+           asp-action="Index"
+           class="btn ts-btn-outline">
+
+            <i class="bi bi-arrow-left me-1"></i>
+
+            Lịch sử đơn hàng
+
+        </a>
+
+        <a asp-controller="SanPham"
+           asp-action="Index"
+           class="btn ts-btn-primary">
+
+            Tiếp tục mua sắm
+
+        </a>
+
+        @if (trangThai == "ChoXacNhan")
+        {
+            <form asp-controller="DonHang"
+                  asp-action="Huy"
+                  asp-route-id="@Model.MaDonHang"
+                  asp-antiforgery="true"
+                  method="post"
+                  onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?');">
+
+                <button type="submit"
+                        class="btn btn-outline-danger">
+
+                    <i class="bi bi-x-circle me-1"></i>
+
+                    Hủy đơn hàng
+
+                </button>
+
+            </form>
+        }
+
+    </div>
+
+</div>

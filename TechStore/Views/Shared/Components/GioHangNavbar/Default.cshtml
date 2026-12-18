@@ -1,0 +1,30 @@
+﻿@model int
+
+<a asp-area=""
+   asp-controller="GioHang"
+   asp-action="Index"
+   class="ts-navbar-cart"
+   aria-label="Giỏ hàng có @Model sản phẩm">
+
+    <i class="bi bi-cart3"></i>
+
+    <span class="ts-navbar-cart-text">
+        Giỏ hàng
+    </span>
+
+    @if (Model > 0)
+    {
+        <span class="ts-cart-count">
+
+            @(Model > 99 ? "99+" : Model.ToString())
+
+        </span>
+    }
+    else
+    {
+        <span class="ts-cart-count empty">
+            0
+        </span>
+    }
+
+</a>

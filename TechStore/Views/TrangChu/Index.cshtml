@@ -1,0 +1,139 @@
+﻿@model TechStore.ViewModels.TrangChuViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="container py-4">
+
+    <!-- ================= BANNER ================= -->
+
+    <section class="ts-hero">
+
+        <div class="ts-hero-content">
+
+            <div class="ts-hero-label">
+                TECHSTORE AURORA
+            </div>
+
+            <h1>
+                Your PC.<br />
+                <span>Your Style.</span>
+            </h1>
+
+            <p>
+                Khám phá thế giới linh kiện gaming,
+                lựa chọn phần cứng phù hợp và kiến tạo
+                bộ máy tính mang phong cách riêng.
+            </p>
+
+            <a asp-controller="SanPham"
+               asp-action="Index"
+               class="btn ts-btn-primary">
+                Khám phá linh kiện
+            </a>
+
+        </div>
+
+        <div class="ts-hero-media">
+
+            <img src="~/images/aurora-pc.png"
+                 alt="PC Gaming TechStore Aurora" />
+
+        </div>
+
+    </section>
+
+    <!-- ================= DANH MỤC ================= -->
+
+    <section class="ts-section">
+
+        <div class="ts-section-heading">
+
+            <div>
+                <h2>Khám phá linh kiện</h2>
+                <p>Lựa chọn linh kiện theo nhu cầu của bạn.</p>
+            </div>
+
+            <a asp-controller="SanPham"
+               asp-action="Index"
+               class="ts-more-link">
+                Xem tất cả →
+            </a>
+
+        </div>
+
+        <div class="ts-danhmuc-grid">
+
+            @foreach (var danhMuc in Model.DanhMuc)
+            {
+                var icon = danhMuc.Loai.ToString() switch
+                {
+                    "CPU" => "bi-cpu",
+                    "Mainboard" => "bi-motherboard",
+                    "GPU" => "bi-gpu-card",
+                    "RAM" => "bi-memory",
+                    "SSD" => "bi-device-ssd",
+                    "PSU" => "bi-lightning-charge",
+                    "Case" => "bi-pc",
+                    "TanNhiet" => "bi-fan",
+                    "PhuKien" => "bi-mouse",
+                    _ => "bi-box"
+                };
+
+                <a class="ts-danhmuc-card"
+                   asp-controller="SanPham"
+                   asp-action="Index"
+                   asp-route-maDanhMuc="@danhMuc.MaDanhMuc">
+
+                    <div class="ts-danhmuc-icon">
+                        <i class="bi @icon"></i>
+                    </div>
+
+                    <div class="ts-danhmuc-ten">
+                        @danhMuc.TenDanhMuc
+                    </div>
+
+                    <i class="bi bi-arrow-up-right ts-danhmuc-arrow"></i>
+
+                </a>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- ================= SẢN PHẨM ================= -->
+
+    <section class="ts-section">
+
+        <div class="ts-section-heading">
+
+            <div>
+                <h2>Linh kiện nổi bật</h2>
+                <p>Khám phá các sản phẩm tại TechStore.</p>
+            </div>
+
+            <a asp-controller="SanPham"
+               asp-action="Index"
+               class="ts-more-link">
+                Xem tất cả →
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            @foreach (var item in Model.SanPhamNoiBat)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <partial name="_TheSanPham" model="item" />
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+</div>

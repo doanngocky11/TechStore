@@ -1,0 +1,305 @@
+﻿@using System.Globalization
+@model TechStore.ViewModels.DatHangViewModel
+
+@{
+    ViewData["Title"] = "Đặt hàng";
+
+    var viVN = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<div class="container py-4">
+
+    <div class="ts-breadcrumb">
+
+        <a asp-controller="TrangChu"
+           asp-action="Index">
+            Trang chủ
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <a asp-controller="GioHang"
+           asp-action="Index">
+            Giỏ hàng
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Đặt hàng</span>
+
+    </div>
+
+    <div class="ts-page-heading">
+
+        <h1>
+            <i class="bi bi-bag-check me-2"></i>
+            Xác nhận đặt hàng
+        </h1>
+
+        <p>
+            Vui lòng kiểm tra thông tin giao hàng
+            trước khi xác nhận.
+        </p>
+
+    </div>
+
+    <form asp-controller="DonHang"
+          asp-action="DatHang"
+          asp-antiforgery="true"
+          method="post">
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+
+                <!-- THONG TIN NHAN HANG -->
+
+                <div class="ts-checkout-panel">
+
+                    <h2 class="ts-checkout-heading">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        Thông tin nhận hàng
+
+                    </h2>
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger">
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="TenNguoiNhan"
+                               class="form-label">
+
+                            Họ và tên người nhận
+
+                        </label>
+
+                        <input asp-for="TenNguoiNhan"
+                               class="form-control ts-input" />
+
+                        <span asp-validation-for="TenNguoiNhan">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="SoDienThoai"
+                               class="form-label">
+
+                            Số điện thoại
+
+                        </label>
+
+                        <input asp-for="SoDienThoai"
+                               type="tel"
+                               class="form-control ts-input" />
+
+                        <span asp-validation-for="SoDienThoai">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="DiaChiGiaoHang"
+                               class="form-label">
+
+                            Địa chỉ giao hàng
+
+                        </label>
+
+                        <textarea asp-for="DiaChiGiaoHang"
+                                  class="form-control ts-input"
+                                  rows="3">
+                        </textarea>
+
+                        <span asp-validation-for="DiaChiGiaoHang">
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <label asp-for="GhiChu"
+                               class="form-label">
+
+                            Ghi chú (không bắt buộc)
+
+                        </label>
+
+                        <textarea asp-for="GhiChu"
+                                  class="form-control ts-input"
+                                  rows="3">
+                        </textarea>
+
+                        <span asp-validation-for="GhiChu">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- PHUONG THUC THANH TOAN -->
+
+                <div class="ts-checkout-panel mt-4">
+
+                    <h2 class="ts-checkout-heading">
+
+                        <i class="bi bi-credit-card"></i>
+
+                        Phương thức thanh toán
+
+                    </h2>
+
+                    <div class="ts-payment-option">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        <div>
+
+                            <strong>
+                                Thanh toán khi nhận hàng (COD)
+                            </strong>
+
+                            <p>
+                                Thanh toán khi nhận được sản phẩm.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TOM TAT DON HANG -->
+
+            <div class="col-lg-5">
+
+                <div class="ts-checkout-panel">
+
+                    <h2 class="ts-checkout-heading">
+
+                        <i class="bi bi-receipt"></i>
+
+                        Đơn hàng của bạn
+
+                    </h2>
+
+                    @foreach (var item in Model.DanhSach)
+                    {
+                        <div class="ts-checkout-item">
+
+                            <div class="ts-checkout-image">
+
+                                <i class="bi bi-box-seam"></i>
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                                            item.SanPham.HinhAnh))
+                                {
+                                    <img src="@Url.Content(item.SanPham.HinhAnh)"
+                                         alt="@item.SanPham.TenSanPham"
+                                         onerror="this.remove()" />
+                                }
+
+                        </div>
+
+                        <div class="ts-checkout-product">
+
+                            <strong>
+                                @item.SanPham.TenSanPham
+                            </strong>
+
+                            <span>
+                                Số lượng: @item.SoLuong
+                            </span>
+
+                            <div class="ts-checkout-price">
+
+                                @((item.SoLuong *
+                                                                item.SanPham.GiaBan)
+                                                                .ToString("N0", viVN)) ₫
+
+                            </div>
+
+                            </div>
+
+                        </div>
+                                        }
+
+                    <div class="ts-checkout-summary">
+
+                        <div class="ts-summary-row">
+
+                            <span>Tạm tính</span>
+
+                            <strong>
+                                @Model.TongTien.ToString("N0", viVN) ₫
+                            </strong>
+
+                        </div>
+
+                        <div class="ts-summary-row">
+
+                            <span>Phí vận chuyển</span>
+
+                            <strong class="text-success">
+                                Miễn phí
+                            </strong>
+
+                        </div>
+
+                        <hr />
+
+                        <div class="ts-summary-row">
+
+                            <strong>Tổng thanh toán</strong>
+
+                            <strong class="ts-cart-grand-total">
+
+                                @Model.TongThanhToan.ToString("N0", viVN) ₫
+
+                            </strong>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn ts-btn-primary w-100"
+                                onclick="return confirm('Bạn có xác nhận đặt hàng không?');">
+
+                            <i class="bi bi-bag-check me-2"></i>
+
+                            Xác nhận đặt hàng
+
+                        </button>
+
+                        <a asp-controller="GioHang"
+                           asp-action="Index"
+                           class="btn ts-btn-outline w-100 mt-3">
+
+                            Quay lại giỏ hàng
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

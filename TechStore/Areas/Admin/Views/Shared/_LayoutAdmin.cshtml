@@ -1,0 +1,339 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - TechStore Admin</title>
+
+    <!-- FONT -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <!-- BOOTSTRAP CSS -->
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+
+    <!-- CSS ADMIN -->
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+
+</head>
+
+<body class="ts-admin-body">
+
+    @{
+        var controllerHienTai =
+        ViewContext.RouteData.Values["controller"]
+        ?.ToString();
+    }
+
+    <div class="ts-admin-shell">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="ts-admin-sidebar"
+               id="adminSidebar">
+
+            <!-- LOGO -->
+
+            <a asp-area="Admin"
+               asp-controller="TongQuan"
+               asp-action="Index"
+               class="ts-admin-brand">
+
+                <span class="ts-admin-brand-icon">
+                    TS
+                </span>
+
+                <div>
+
+                    <strong>
+                        TECH<span>STORE</span>
+                    </strong>
+
+                    <small>Aurora Admin</small>
+
+                </div>
+
+            </a>
+
+            <div class="ts-admin-menu-title">
+
+                QUẢN TRỊ HỆ THỐNG
+
+            </div>
+
+            <nav class="ts-admin-menu">
+
+                <!-- TONG QUAN -->
+
+                <a asp-area="Admin"
+                   asp-controller="TongQuan"
+                   asp-action="Index"
+                   class="@(controllerHienTai == "TongQuan"
+                              ? "active"
+                              : "")">
+
+                    <i class="bi bi-grid-1x2"></i>
+
+                    Tổng quan
+
+                </a>
+
+                <!-- QUAN LY DANH MUC -->
+
+                <a asp-area="Admin"
+                   asp-controller="DanhMuc"
+                   asp-action="Index"
+                   class="@(controllerHienTai == "DanhMuc"
+                              ? "active"
+                              : "")">
+
+                    <i class="bi bi-grid"></i>
+
+                    Danh mục
+
+                </a>
+
+                <!-- QUAN LY THUONG HIEU -->
+
+                <a asp-area="Admin"
+                   asp-controller="ThuongHieu"
+                   asp-action="Index"
+                   class="@(controllerHienTai == "ThuongHieu"
+                              ? "active"
+                              : "")">
+
+                    <i class="bi bi-tags"></i>
+
+                    Thương hiệu
+
+                </a>
+                <!-- QUAN LY SAN PHAM -->
+
+                <a asp-area="Admin"
+                   asp-controller="SanPham"
+                   asp-action="Index"
+                   class="@(controllerHienTai == "SanPham"
+                          ? "active"
+                          : "")">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Sản phẩm
+
+                </a>
+                <!-- QUAN LY DON HANG -->
+
+                <a asp-area="Admin"
+                   asp-controller="DonHang"
+                   asp-action="Index"
+                   class="@(controllerHienTai == "DonHang"
+                          ? "active"
+                          : "")">
+
+                    <i class="bi bi-receipt"></i>
+
+                    Đơn hàng
+
+                </a>
+                <!-- QUAN LY KHACH HANG -->
+
+                <a asp-area="Admin"
+                   asp-controller="KhachHang"
+                   asp-action="Index"
+                   class="@(controllerHienTai == "KhachHang"
+                          ? "active"
+                          : "")">
+
+                    <i class="bi bi-people"></i>
+
+                    Khách hàng
+
+                </a>
+                <!-- THONG KE BAO CAO -->
+
+                <a asp-area="Admin"
+                   asp-controller="ThongKe"
+                   asp-action="Index"
+                   class="@(controllerHienTai == "ThongKe"
+                          ? "active"
+                          : "")">
+
+                    <i class="bi bi-bar-chart-line"></i>
+
+                    Thống kê
+
+                </a>
+            </nav>
+
+            <div class="ts-admin-menu-title mt-4">
+
+                TÀI KHOẢN
+
+            </div>
+
+            <nav class="ts-admin-menu">
+
+                <a asp-area=""
+                   asp-controller="TrangChu"
+                   asp-action="Index">
+
+                    <i class="bi bi-shop"></i>
+
+                    Xem cửa hàng
+
+                </a>
+
+                <form asp-area=""
+                      asp-controller="TaiKhoan"
+                      asp-action="DangXuat"
+                      asp-antiforgery="true"
+                      method="post">
+
+                    <button type="submit">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Đăng xuất
+
+                    </button>
+
+                </form>
+
+            </nav>
+
+            <div class="ts-admin-sidebar-footer">
+
+                TechStore Aurora
+
+            </div>
+
+        </aside>
+
+        <!-- ================= NOI DUNG ================= -->
+
+        <div class="ts-admin-main">
+
+            <!-- HEADER -->
+
+            <header class="ts-admin-header">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="ts-admin-menu-toggle"
+                            id="adminMenuToggle"
+                            aria-label="Mở hoặc đóng menu"
+                            aria-controls="adminSidebar"
+                            aria-expanded="false">
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                    <div>
+
+                        <small>Khu vực quản trị</small>
+
+                        <h1>@ViewData["Title"]</h1>
+
+                    </div>
+
+                </div>
+
+                <div class="ts-admin-account">
+
+                    <div class="ts-admin-avatar">
+
+                        <i class="bi bi-person-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>@User.Identity?.Name</strong>
+
+                        <small>Quản trị viên</small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="ts-admin-content">
+
+                @RenderBody()
+
+            </main>
+
+            <footer class="ts-admin-footer">
+
+                © @DateTime.Now.Year TechStore Aurora
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+
+        const nutMenu =
+            document.getElementById("adminMenuToggle");
+
+        const sidebar =
+            document.getElementById("adminSidebar");
+
+        if (nutMenu && sidebar) {
+
+            nutMenu.addEventListener("click", function () {
+
+                const dangMo =
+                    sidebar.classList.toggle("show");
+
+                nutMenu.setAttribute(
+                    "aria-expanded",
+                    dangMo.toString()
+                );
+
+            });
+
+        }
+
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>
