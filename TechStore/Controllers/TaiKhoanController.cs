@@ -169,8 +169,19 @@ public class TaiKhoanController : Controller
                 taiKhoan.Email),
 
             new Claim(
-                ClaimTypes.Role,
-                taiKhoan.VaiTro.ToString())
+    ClaimTypes.Role,
+    taiKhoan.VaiTro.ToString()),
+
+new Claim(
+    "PhienMatKhau",
+    Convert.ToHexString(
+        System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(
+                taiKhoan.MatKhauBam
+            )
+        )
+    )
+)
         };
 
         var identity = new ClaimsIdentity(

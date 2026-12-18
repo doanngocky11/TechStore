@@ -31,6 +31,7 @@ namespace TechStore.ViewModels
     public class BieuMauSanPhamViewModel
     {
         public int MaSanPham { get; set; }
+        public int? SoLuongBanDau { get; set; }
 
         [Required(ErrorMessage = "Vui lòng nhập tên sản phẩm.")]
         [StringLength(200)]

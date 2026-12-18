@@ -116,8 +116,10 @@ public class SanPhamController : Controller
             .Include(sp => sp.ThuongHieu)
             .Include(sp => sp.ThongSoKyThuat)
             .FirstOrDefaultAsync(sp =>
-                sp.MaSanPham == id &&
-                sp.HoatDong);
+    sp.MaSanPham == id &&
+    sp.HoatDong &&
+    sp.DanhMuc.HoatDong &&
+    sp.ThuongHieu.HoatDong);
 
         // Kiem tra san pham ton tai
         if (sanPham == null)
@@ -130,9 +132,11 @@ public class SanPhamController : Controller
             .Include(sp => sp.DanhMuc)
             .Include(sp => sp.ThuongHieu)
             .Where(sp =>
-                sp.HoatDong &&
-                sp.MaDanhMuc == sanPham.MaDanhMuc &&
-                sp.MaSanPham != sanPham.MaSanPham)
+    sp.HoatDong &&
+    sp.DanhMuc.HoatDong &&
+    sp.ThuongHieu.HoatDong &&
+    sp.MaDanhMuc == sanPham.MaDanhMuc &&
+    sp.MaSanPham != sanPham.MaSanPham)
             .OrderByDescending(sp => sp.SoLuong > 0)
             .ThenByDescending(sp =>
                 sp.MaThuongHieu == sanPham.MaThuongHieu)

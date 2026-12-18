@@ -154,8 +154,10 @@ namespace TechStore.Controllers
                 foreach (var item in danhSach)
                 {
                     if (!item.SanPham.HoatDong ||
-                        item.SoLuong <= 0 ||
-                        item.SoLuong > item.SanPham.SoLuong)
+    !item.SanPham.DanhMuc.HoatDong ||
+    !item.SanPham.ThuongHieu.HoatDong ||
+    item.SoLuong <= 0 ||
+    item.SoLuong > item.SanPham.SoLuong)
                     {
                         TempData["Loi"] =
                             $"Sản phẩm {item.SanPham.TenSanPham} không đủ tồn kho.";

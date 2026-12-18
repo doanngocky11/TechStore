@@ -133,6 +133,8 @@ namespace TechStore.Areas.Admin.Controllers
 
                 SoLuong = sanPham.SoLuong,
 
+                SoLuongBanDau = sanPham.SoLuong,
+
                 BaoHanh = sanPham.BaoHanh,
 
                 HinhAnh = sanPham.HinhAnh,
@@ -277,7 +279,24 @@ namespace TechStore.Areas.Admin.Controllers
                     "Hình ảnh phải là URL HTTP/HTTPS hoặc đường dẫn trong thư mục images."
                 );
             }
-
+            if (sanPhamCu != null)
+            {
+                if (!model.SoLuongBanDau.HasValue)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.SoLuong),
+                        "Vui lòng tải lại thông tin sản phẩm."
+                    );
+                }
+                else if (model.SoLuong != model.SoLuongBanDau &&
+                         sanPhamCu.SoLuong != model.SoLuongBanDau)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.SoLuong),
+                        "Tồn kho đã thay đổi. Vui lòng tải lại trang trước khi cập nhật."
+                    );
+                }
+            }
             if (!ModelState.IsValid)
             {
                 await NapDuLieu(model);
@@ -300,7 +319,11 @@ namespace TechStore.Areas.Admin.Controllers
 
             sanPham.GiaBan = model.GiaBan;
 
-            sanPham.SoLuong = model.SoLuong;
+            if (themMoi ||
+    model.SoLuong != model.SoLuongBanDau)
+            {
+                sanPham.SoLuong = model.SoLuong;
+            }
 
             sanPham.BaoHanh = model.BaoHanh;
 
@@ -353,7 +376,17 @@ namespace TechStore.Areas.Admin.Controllers
                 _context.SanPham.Add(sanPham);
             }
 
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                TempData["Loi"] =
+                    "Dữ liệu tồn kho vừa thay đổi. Vui lòng mở lại sản phẩm và thử lại.";
+
+                return RedirectToAction(nameof(Index));
+            }
 
             TempData["ThanhCong"] = themMoi
                 ? "Thêm sản phẩm thành công."

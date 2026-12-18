@@ -10,7 +10,7 @@ using TechStore.ViewModels;
 
 namespace TechStore.Controllers
 {
-    [Authorize(Roles = "KhachHang")]
+    [Authorize(Roles = "KhachHang,QuanTriVien")]
     public class HoSoController : Controller
     {
         private readonly ApplicationDbContext _context;

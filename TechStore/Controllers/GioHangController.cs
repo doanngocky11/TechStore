@@ -59,8 +59,10 @@ namespace TechStore.Controllers
             // Lay thong tin san pham
             var sanPham = await _context.SanPham
                 .FirstOrDefaultAsync(sp =>
-                    sp.MaSanPham == maSanPham &&
-                    sp.HoatDong);
+    sp.MaSanPham == maSanPham &&
+    sp.HoatDong &&
+    sp.DanhMuc.HoatDong &&
+    sp.ThuongHieu.HoatDong);
 
             if (sanPham == null)
             {
@@ -239,7 +241,10 @@ namespace TechStore.Controllers
             // Tim san pham trong gio hang cua tai khoan
             var chiTiet = await _context.ChiTietGioHang
                 .Include(ct => ct.SanPham)
-                .Include(ct => ct.GioHang)
+    .ThenInclude(sp => sp.DanhMuc)
+.Include(ct => ct.SanPham)
+    .ThenInclude(sp => sp.ThuongHieu)
+.Include(ct => ct.GioHang)
                     .ThenInclude(gh => gh.TaiKhoan)
                 .FirstOrDefaultAsync(ct =>
                     ct.MaChiTietGioHang == maChiTietGioHang &&
@@ -267,7 +272,9 @@ namespace TechStore.Controllers
             // Kiem tra khi tang so luong
             if (thayDoi > 0)
             {
-                if (!chiTiet.SanPham.HoatDong)
+                if (!chiTiet.SanPham.HoatDong ||
+    !chiTiet.SanPham.DanhMuc.HoatDong ||
+    !chiTiet.SanPham.ThuongHieu.HoatDong)
                 {
                     TempData["Loi"] =
                         "Sản phẩm đã ngừng kinh doanh.";

@@ -338,18 +338,23 @@
 
                             <div class="ad-table-actions">
 
-                                <a asp-area=""
-                                   asp-controller="SanPham"
-                                   asp-action="ChiTiet"
-                                   asp-route-id="@item.MaSanPham"
-                                   target="_blank"
-                                   rel="noopener"
-                                   class="ad-action view"
-                                   title="Xem sản phẩm">
+                                @if (item.HoatDong &&
+                                                            item.DanhMuc.HoatDong &&
+                                                            item.ThuongHieu.HoatDong)
+                                {
+                                    <a asp-area=""
+                                       asp-controller="SanPham"
+                                       asp-action="ChiTiet"
+                                       asp-route-id="@item.MaSanPham"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="ad-action view"
+                                       title="Xem sản phẩm">
 
-                                    <i class="bi bi-eye"></i>
+                                        <i class="bi bi-eye"></i>
 
-                                </a>
+                                    </a>
+                                }
 
                                 <a asp-area="Admin"
                                    asp-controller="SanPham"

@@ -38,6 +38,11 @@ public class ApplicationDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        // Kiem tra xung dot khi cap nhat ton kho
+
+        modelBuilder.Entity<SanPham>()
+            .Property(x => x.SoLuong)
+            .IsConcurrencyToken();
 
         // Đặt tên bảng tiếng Việt không dấu
         modelBuilder.Entity<TaiKhoan>().ToTable("TaiKhoan");

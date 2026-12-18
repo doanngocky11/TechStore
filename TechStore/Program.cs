@@ -67,16 +67,32 @@ builder.Services
                     .Select(x => new
                     {
                         x.HoatDong,
-                        x.VaiTro
+                        x.VaiTro,
+                        x.MatKhauBam
                     })
                     .FirstOrDefaultAsync();
 
                 var vaiTroCookie = context.Principal?
                     .FindFirst(ClaimTypes.Role)?.Value;
 
-                hopLe = taiKhoan != null
-                    && taiKhoan.HoatDong
-                    && taiKhoan.VaiTro.ToString() == vaiTroCookie;
+                var phienMatKhauCookie = context.Principal?
+    .FindFirst("PhienMatKhau")?.Value;
+
+                if (taiKhoan != null)
+                {
+                    var phienMatKhauHienTai =
+                        Convert.ToHexString(
+                            System.Security.Cryptography.SHA256.HashData(
+                                System.Text.Encoding.UTF8.GetBytes(
+                                    taiKhoan.MatKhauBam
+                                )
+                            )
+                        );
+
+                    hopLe = taiKhoan.HoatDong
+                        && taiKhoan.VaiTro.ToString() == vaiTroCookie
+                        && phienMatKhauCookie == phienMatKhauHienTai;
+                }
             }
 
             if (!hopLe)

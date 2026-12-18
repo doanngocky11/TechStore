@@ -121,7 +121,9 @@ namespace TechStore.Services
                         $"{item.SanPham.TenSanPham} không thuộc nhóm linh kiện Build PC.");
                 }
 
-                if (!item.SanPham.HoatDong)
+                if (!item.SanPham.HoatDong ||
+    !item.SanPham.DanhMuc.HoatDong ||
+    !item.SanPham.ThuongHieu.HoatDong)
                 {
                     ketQua.Loi.Add(
                         $"{item.SanPham.TenSanPham} đã ngừng kinh doanh.");

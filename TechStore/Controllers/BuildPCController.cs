@@ -129,9 +129,11 @@ namespace TechStore.Controllers
 
             // Danh sach linh kien dang kinh doanh
             model.SanPham = await TruyVanSanPham()
-                .Where(sp =>
-                    sp.HoatDong &&
-                    sp.SoLuong > 0)
+    .Where(sp =>
+        sp.HoatDong &&
+        sp.DanhMuc.HoatDong &&
+        sp.ThuongHieu.HoatDong &&
+        sp.SoLuong > 0)
                 .OrderBy(sp => sp.GiaBan)
                 .ToListAsync();
 

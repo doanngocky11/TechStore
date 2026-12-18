@@ -72,7 +72,9 @@
 
                 <span class="ts-profile-role">
 
-                    Khách hàng
+                    @(User.IsInRole("QuanTriVien")
+                                        ? "Quản trị viên"
+                                        : "Khách hàng")
 
                 </span>
 
@@ -91,7 +93,8 @@
 
                 <nav class="ts-profile-menu">
 
-                    <a asp-controller="HoSo"
+                    <a asp-area=""
+                       asp-controller="HoSo"
                        asp-action="Index"
                        class="active">
 
@@ -101,25 +104,31 @@
 
                     </a>
 
-                    <a asp-controller="DonHang"
-                       asp-action="Index">
+                    @if (User.IsInRole("KhachHang"))
+                    {
+                        <a asp-area=""
+                           asp-controller="DonHang"
+                           asp-action="Index">
 
-                        <i class="bi bi-receipt"></i>
+                            <i class="bi bi-receipt"></i>
 
-                        Đơn hàng của tôi
+                            Đơn hàng của tôi
 
-                    </a>
+                        </a>
 
-                    <a asp-controller="GioHang"
-                       asp-action="Index">
+                        <a asp-area=""
+                           asp-controller="GioHang"
+                           asp-action="Index">
 
-                        <i class="bi bi-cart3"></i>
+                            <i class="bi bi-cart3"></i>
 
-                        Giỏ hàng
+                            Giỏ hàng
 
-                    </a>
+                        </a>
+                    }
 
-                    <a asp-controller="HoSo"
+                    <a asp-area=""
+                       asp-controller="HoSo"
                        asp-action="DoiMatKhau">
 
                         <i class="bi bi-shield-lock"></i>
@@ -127,6 +136,19 @@
                         Đổi mật khẩu
 
                     </a>
+
+                    @if (User.IsInRole("QuanTriVien"))
+                    {
+                        <a asp-area="Admin"
+                           asp-controller="TongQuan"
+                           asp-action="Index">
+
+                            <i class="bi bi-speedometer2"></i>
+
+                            Trang quản trị
+
+                        </a>
+                    }
 
                 </nav>
 

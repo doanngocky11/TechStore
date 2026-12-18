@@ -162,7 +162,9 @@
 
                                 </div>
 
-                                @if (!item.SanPham.HoatDong)
+                                @if (!item.SanPham.HoatDong ||
+                                                        !item.SanPham.DanhMuc.HoatDong ||
+                                                        !item.SanPham.ThuongHieu.HoatDong)
                                 {
                                     <span class="ts-cart-warning">
                                         Sản phẩm đã ngừng kinh doanh
@@ -227,7 +229,9 @@
                                             name="thayDoi"
                                             value="1"
                                             disabled="@(item.SoLuong >= item.SanPham.SoLuong
-                                                                        || !item.SanPham.HoatDong)"
+                                                || !item.SanPham.HoatDong
+                                                || !item.SanPham.DanhMuc.HoatDong
+                                                || !item.SanPham.ThuongHieu.HoatDong)"
                                                                                                   aria-label="Tăng số lượng">
 
                                         <i class="bi bi-plus"></i>
